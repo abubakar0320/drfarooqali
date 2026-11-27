@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+
+# env files
+.env*
+
+# raw source scans & sensitive personal ID documents (public site uses public/images/*.webp)
+CNIC*
+*CNIC*
+/*.jpeg
+/*.jpg

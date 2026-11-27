@@ -1,0 +1,513 @@
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  resultDate?: string;
+  score: string;
+  highlight: string;
+  category: 'University Degree' | 'Teacher Education' | 'Islamic Sanad' | 'Board & Foundation';
+  thesisTitle?: string;
+  coursework?: { title: string; detail: string }[];
+  certificateImage?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  institution: string;
+  department?: string;
+  location: string;
+  period: string;
+  status: 'Current' | 'Completed / Visiting';
+  referenceNote: string;
+  summary: string;
+  responsibilities: string[];
+  certificateImage?: string;
+}
+
+export interface ResearchItem {
+  id: string;
+  level: string;
+  title: string;
+  institution: string;
+  year: string;
+  outcome: string;
+  abstract: string;
+  keyTopics: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  period: string;
+  summary: string;
+  image: string;
+}
+
+export interface CredentialGalleryItem {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  category: 'University Degrees' | 'Islamic Sanads' | 'Experience & Certifications';
+  image: string;
+  caption: string;
+}
+
+export const PROFESSOR_PROFILE = {
+  shortName: 'Dr. Farooq Ali',
+  fullName: 'Dr. Farooq Ali (Dr. Peer Abu Ahmad Farooq Ali Rabbani)',
+  fatherName: 'Muhammad Yousaf',
+  primaryTitle: 'Assistant Professor of Islamic Studies & Principal',
+  subtitle:
+    'Ph.D. Islamic Studies (GCUF) • M.Phil. Islamic Studies (Minhaj University) • M.Ed. & B.Ed. (AIOU) • HEC-Equivalent Shahadat-ul-Almia • Hafiz-ul-Quran',
+  heroSummary:
+    'Bridging classical Dars-e-Nizami and Quranic scholarship with contemporary university-level Islamic Studies research, Seerah historiography, comparative theology, and higher education leadership in Pakistan.',
+  locations: 'Lahore & Manawala (Districts Sheikhupura / Nankana Sahib), Punjab, Pakistan',
+  phoneDisplay: '+92 314 4081516',
+  phoneHref: 'tel:+923144081516',
+  whatsappHref:
+    'https://wa.me/923144081516?text=Assalamu%20Alaikum%20Dr.%20Farooq%20Ali%2C%20I%20would%20like%20to%20connect%20regarding%20an%20academic%20matter.',
+  email: 'jamiashererabbani07@gmail.com',
+  jamiaUrl: 'https://www.jamiashererabbani.com',
+  portraitImage: '/images/dr-farooq-portrait.webp',
+};
+
+export const HERO_HIGHLIGHTS = [
+  { label: 'Ph.D. CGPA (GCUF)', value: '3.28 / 4.00' },
+  { label: 'M.Phil. CGPA (MUL)', value: '3.56 / 4.00' },
+  { label: 'Teaching Service', value: '17+ Years' },
+  { label: 'Academic Degrees & Sanads', value: '10 Verified' },
+];
+
+export const AFFILIATIONS = [
+  {
+    name: 'NCBA&E, DHA Campus Lahore',
+    role: 'Assistant Professor, Dept. of Islamic Studies',
+    since: 'July 2023 – Present',
+  },
+  {
+    name: 'Jamia Sher-e-Rabbani',
+    role: 'Principal, Vice Chancellor & Dean',
+    since: 'June 2022 – Present',
+  },
+  {
+    name: 'Govt. High School Wali Pur Bura',
+    role: 'Permanent Teacher (Education Dept.)',
+    since: 'July 2009 – Present',
+  },
+  {
+    name: 'GC University Faisalabad',
+    role: 'Ph.D. Islamic Studies Alumnus',
+    since: '2014–2017 Cohort',
+  },
+];
+
+export const EDUCATION_TIMELINE: EducationItem[] = [
+  {
+    id: 'phd-gcuf',
+    degree: 'Doctor of Philosophy (Ph.D.) in Islamic Studies',
+    institution: 'Government College University Faisalabad (GCUF)',
+    location: 'Faisalabad, Pakistan',
+    period: 'Session 2014–2017',
+    resultDate: 'Result Declared: November 10, 2020',
+    score: 'CGPA 3.28 / 4.00 (69.17%)',
+    highlight: 'Doctoral Dissertation Qualified',
+    category: 'University Degree',
+    thesisTitle: 'Mustadrak Hakim ki Rawayaat Seerat (Tehqiqi Mutalia)',
+    certificateImage: '/images/cert-phd-degree.webp',
+    coursework: [
+      { title: 'ISL-801: Study of Uloom-ul-Quran', detail: 'Grade B • 73.33%' },
+      { title: 'ISL-802: Study of Islamic Literature in English', detail: 'Grade B • 66.67%' },
+      { title: 'ISL-803: Tasawwuf and Post Modernity', detail: 'Grade C • 55.00%' },
+      { title: 'ISL-804: Study of Uloom-ul-Hadith', detail: 'Grade B • 73.33%' },
+      { title: 'ISL-805: Islam & Christianity: Theological Themes', detail: 'Grade B • 78.33%' },
+      { title: 'ISL-806: Human Rights Law: A Comparative Perspective', detail: 'Grade B • 68.33%' },
+    ],
+  },
+  {
+    id: 'mphil-mul',
+    degree: 'Master of Philosophy (M.Phil.) in Islamic Studies',
+    institution: 'Minhaj University Lahore (MUL)',
+    location: 'Lahore, Pakistan',
+    period: 'Session Spring 2009–2011 (Awarded July 2014)',
+    resultDate: 'Passing Year: 2014',
+    score: 'CGPA 3.56 / 4.00 (80.00%, Grade B+)',
+    highlight: 'Thesis/Viva Voce: 172/200 (GPA 4.00)',
+    category: 'University Degree',
+    certificateImage: '/images/cert-mphil-degree.webp',
+    coursework: [
+      { title: 'Uloom Ul Quran & Tafseer Ul Quran', detail: '83 / 100 in both (GPA 3.70)' },
+      { title: 'Arabic Language & Literature', detail: '87 / 100 (GPA 4.00)' },
+      { title: 'Uloom Ul Hadith & Uloom Ul Fiqh', detail: '83 / 100 & 82 / 100 (GPA 3.70)' },
+      { title: 'Research Methodology & Current Issues', detail: '80 / 100 & 67 / 100' },
+      { title: 'GRE / NTS & Comprehensive Exam', detail: 'Passed (Credit Hours: 32)' },
+    ],
+  },
+  {
+    id: 'med-aiou',
+    degree: 'Master of Education (M.Ed. — Teacher Education)',
+    institution: 'Allama Iqbal Open University (AIOU)',
+    location: 'Islamabad, Pakistan',
+    period: 'Spring 2010 – Spring 2011',
+    resultDate: 'Result Declared: March 14, 2012',
+    score: '733 / 1200 (61%, Grade B)',
+    highlight: '36 Credit Hours Professional Pedagogy',
+    category: 'Teacher Education',
+    coursework: [
+      { title: 'Foundations, Higher & Secondary Education', detail: 'Course Codes 0831, 0828, 0827' },
+      { title: 'Educational Research & Psychology', detail: 'Course Codes 0837, 0840' },
+      { title: 'Curriculum Development & Teacher Education', detail: 'Course Codes 0838, 0829' },
+      { title: 'Islamic System of Education & Textbook Dev.', detail: 'Course Codes 6505, 6552, 6553' },
+    ],
+  },
+  {
+    id: 'bed-aiou',
+    degree: 'Bachelor of Education (B.Ed.)',
+    institution: 'Allama Iqbal Open University (AIOU)',
+    location: 'Islamabad, Pakistan',
+    period: 'Spring 2008 – Spring 2009',
+    resultDate: 'Result Declared: February 10, 2010',
+    score: '577 / 900 (64%, Grade B)',
+    highlight: 'Workshop & Teaching Practice: 97 / 100',
+    category: 'Teacher Education',
+    coursework: [
+      { title: 'Teaching of Islamiat & Teaching of Urdu', detail: 'Course Codes 0654, 0658' },
+      { title: 'School Organization, Evaluation & Research', detail: 'Course Codes 0513, 0514' },
+      { title: 'Educational Psychology, Curriculum & Perspectives', detail: 'Course Codes 0518, 0512' },
+    ],
+  },
+  {
+    id: 'almia-hec',
+    degree: 'Shahadat-ul-Almia fil Uloom-ul-Arabia wal Islamia (M.A. Equivalent)',
+    institution:
+      'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan & Dar-ul-Uloom Muhammadia Ghousia Bhera Sharif',
+    location: 'Lahore & Bhera Sharif (Sargodha), Pakistan',
+    period: '2006 (Tanzeem-ul-Madaris) & April 2009 (Bhera Sharif)',
+    resultDate: 'HEC Equivalence: August 18, 2010 (No. 8-16/HEC/A&A/2010/5485)',
+    score: '452 / 700 (Al-Mumtaz) & 423 / 700 (First Division)',
+    highlight: 'Recognized by HEC as Equivalent to M.A. Arabic & Islamic Studies',
+    category: 'Islamic Sanad',
+    certificateImage: '/images/cert-hec-equivalence.webp',
+    coursework: [
+      { title: 'Sahih al-Bukhari, Sahih Muslim & Jami al-Tirmidhi', detail: 'Hadith Mastery' },
+      { title: 'Sunan Abi Dawud, al-Nasa’i, Ibn Majah & Muwatta Malik', detail: 'Comparative Riwayah' },
+      { title: 'Fehm-ul-Quran, Usul al-Hadith & Usul al-Fiqh', detail: 'Classical Jurisprudence' },
+      { title: 'Almia Research Thesis (Maqala)', detail: 'Distinction (70 / 100 at Bhera Sharif)' },
+    ],
+  },
+  {
+    id: 'ba-pu',
+    degree: 'Bachelor of Arts (B.A.)',
+    institution: 'University of the Punjab',
+    location: 'Lahore, Pakistan',
+    period: 'October 2007 (Degree Awarded May 31, 2010)',
+    score: '487 / 800 (First Division)',
+    highlight: 'Arabic 167/200 • Islamic Studies 121/200 • Persian 85/100',
+    category: 'University Degree',
+    certificateImage: '/images/cert-ba-degree.webp',
+  },
+  {
+    id: 'fazil-arabic',
+    degree: 'Fazil Arabic (Languages Examination)',
+    institution: 'Board of Intermediate & Secondary Education (BISE), Lahore',
+    location: 'Lahore, Pakistan',
+    period: 'Annual Examination 2006',
+    score: '314 / 600 (2nd Division)',
+    highlight: 'Six Specialized Papers in Classical Arabic Literature & Grammar',
+    category: 'Board & Foundation',
+  },
+  {
+    id: 'hifz-sanad',
+    degree: 'Sanad-e-Fazilat in Hifz-ul-Quran & Tajweed-o-Qira’at',
+    institution: 'Dar-ul-Uloom Muhammadia Ghousia, Data Nagar, Badami Bagh',
+    location: 'Lahore, Pakistan',
+    period: '2003 – 2005 (Issued December 30, 2008)',
+    score: 'Certified Hafiz & Qari',
+    highlight: 'Complete Memorization of the Holy Quran with Applied Tajweed',
+    category: 'Islamic Sanad',
+    certificateImage: '/images/cert-hifz-sanad.webp',
+  },
+  {
+    id: 'intermediate-matric',
+    degree: 'Intermediate (F.A. Humanities) & Matriculation (Science)',
+    institution: 'BISE Lahore & Govt. High School Manawala (Sheikhupura)',
+    location: 'Lahore & Manawala, Pakistan',
+    period: '1999 (Matric) & 2005 (F.A.)',
+    score: 'F.A. 668/1100 (Grade B) • Matric Science 464/850',
+    highlight: 'High Distinctions in Arabic (154/200) & Islamic Studies (133/200)',
+    category: 'Board & Foundation',
+  },
+];
+
+export const EXPERIENCE_LIST: ExperienceItem[] = [
+  {
+    id: 'ncbae-lahore',
+    role: 'Assistant Professor, Department of Islamic Studies',
+    institution: 'National College of Business Administration & Economics (NCBA&E)',
+    department: 'Department of Islamic Studies (DHA Campus)',
+    location: 'DHA Campus, Lahore, Pakistan',
+    period: 'July 11, 2023 – Present',
+    status: 'Current',
+    referenceNote: 'Verified Service Certificate Ref: HR/06102026-1 (Oct 06, 2026)',
+    summary:
+      'Teaching university-level courses in Islamic Studies, Ethics, Seerah, and Contemporary Islamic Thought at NCBA&E DHA Campus while mentoring undergraduate and graduate students.',
+    responsibilities: [
+      'Deliver university lectures in Islamic Studies, Comparative Ethics, and Quranic & Hadith Sciences.',
+      'Maintain strong academic rigor, collaborative faculty collegiality, and student mentorship.',
+      'Bridge classical Islamic textual methodology with critical modern university discourse.',
+    ],
+  },
+  {
+    id: 'jamia-shere-rabbani',
+    role: 'Principal (Vice Chancellor & Dean)',
+    institution: 'Jamia Sher-e-Rabbani',
+    department: 'Executive Academic & Seminary Leadership',
+    location: 'Manawala, District Sheikhupura, Pakistan',
+    period: 'June 20, 2022 – Present',
+    status: 'Current',
+    referenceNote: 'Official Experience Certificate Issued Oct 05, 2026',
+    summary:
+      'Leading comprehensive religious and contemporary academic programs at Jamia Sher-e-Rabbani Manawala, overseeing curriculum architecture, faculty development, Hifz, Tajweed, Dars-e-Nizami, and Takhassus fil Fiqh.',
+    responsibilities: [
+      'Oversee holistic institutional governance as Principal, Vice Chancellor, and Dean of Islamic Studies.',
+      'Integrate HEC-aligned contemporary subjects with authentic Wafaq-ul-Madaris Dars-e-Nizami syllabi.',
+      'Guide student character building, scholarly research theses (Maqalat), and community outreach.',
+    ],
+    certificateImage: '/images/cert-jamia-experience.webp',
+  },
+  {
+    id: 'govt-high-school',
+    role: 'Permanent Teacher',
+    institution: 'Education Department, Government High School Wali Pur Bura',
+    department: 'School Education Department, Punjab',
+    location: 'Wali Pur Bura, District Nankana Sahib, Pakistan',
+    period: 'July 24, 2009 – Present (17+ Years)',
+    status: 'Current',
+    referenceNote: 'Official Service Certificate Ref #56 (EMIS Code: 35530037)',
+    summary:
+      'Over seventeen years of continuous permanent public-sector educational service delivering classroom instruction, moral mentorship, and disciplined academic administration.',
+    responsibilities: [
+      'Permanent teaching appointment under the Punjab Education Department since July 2009.',
+      'Curriculum execution, examination assessment, and holistic student discipline and character formation.',
+      'Applied B.Ed. and M.Ed. instructional methodologies in secondary education.',
+    ],
+  },
+  {
+    id: 'mcmt-manawala',
+    role: 'Lecturer',
+    institution: 'Minhaj College of Management & Technology (MCMT)',
+    department: 'College Faculty',
+    location: 'Manawala, District Sheikhupura, Pakistan',
+    period: 'Academic Tenure (Verified Ref: MCM/139/26)',
+    status: 'Completed / Visiting',
+    referenceNote: 'Official Experience Certificate Ref: MCM/139/26 (Oct 06, 2026)',
+    summary:
+      'Served as Lecturer at MCMT Manawala contributing to collegiate teaching excellence, positive learning environments, and student character development.',
+    responsibilities: [
+      'Taught college-level courses with high professional commitment and pedagogical clarity.',
+      'Contributed actively to students’ academic advancement and ethical formation.',
+    ],
+    certificateImage: '/images/cert-mcmt-experience.webp',
+  },
+];
+
+export const RESEARCH_HIGHLIGHTS: ResearchItem[] = [
+  {
+    id: 'phd-dissertation',
+    level: 'Ph.D. Doctoral Dissertation (GCUF)',
+    title: 'Mustadrak Hakim ki Rawayaat Seerat (Tehqiqi Mutalia)',
+    institution: 'Government College University Faisalabad (Department of Islamic Studies & Arabic)',
+    year: '2020 (Session 2014–2017)',
+    outcome: 'Qualified • Doctoral Degree Conferred (CGPA 3.28 / 4.00)',
+    abstract:
+      'An analytical and critical research study of the Prophetic Biography (Seerat-un-Nabi ﷺ) narrations recorded in Imam Abu Abdullah al-Hakim al-Naysaburi’s seminal Hadith compilation al-Mustadrak ala al-Sahihayn, evaluating isnad chains, historiographical context, and classical Muhaddithin critiques.',
+    keyTopics: [
+      'Isnad & Matn Critique in Seerah Historiography',
+      'Imam al-Hakim’s Methodology & al-Dhahabi’s Talkhis Observations',
+      'Hadith Sciences (Uloom-ul-Hadith) & Sirah Chronology',
+      'Primary Arabic Textual Verification (Takhrij)',
+    ],
+  },
+  {
+    id: 'mphil-research',
+    level: 'M.Phil. Research Thesis & Viva Voce (MUL)',
+    title: 'Graduate Thesis in Islamic Studies (Uloom-ul-Quran, Hadith & Fiqh)',
+    institution: 'Minhaj University Lahore (Department of Islamic Studies)',
+    year: '2014 (Session 2009–2011)',
+    outcome: 'GPA 4.00 in Thesis/Viva Voce (172/200) • Overall 3.56 CGPA',
+    abstract:
+      'Completed rigorous graduate coursework and a top-graded research thesis demonstrating proficiency in Islamic Research Methodology, Quranic exegesis, Hadith criticism, Islamic jurisprudence, and contemporary Muslim thought.',
+    keyTopics: [
+      'Usul al-Tafsir & Quranic Hermeneutics',
+      'Principles of Islamic Research Methodology',
+      'Comparative Fiqh & Contemporary Issues',
+      'Classical Arabic Literary Analysis',
+    ],
+  },
+  {
+    id: 'almia-thesis',
+    level: 'Shahadat-ul-Almia Research Monographs (Maqalat)',
+    title: 'Classical Jurisprudence & Hadith Analysis Monographs',
+    institution: 'Dar-ul-Uloom Muhammadia Ghousia Bhera & Tanzeem-ul-Madaris Pakistan',
+    year: '2006 & 2009',
+    outcome: '70/100 Thesis Score (First Division) & Al-Mumtaz Grade',
+    abstract:
+      'Authored formal classical Arabic/Urdu seminary research monographs covering Sihah Sittah Hadith collections and Usul al-Fiqh prior to entering university postgraduate research.',
+    keyTopics: [
+      'Sahih al-Bukhari & Sahih Muslim Commentary',
+      'Principles of Hadith Transmission',
+      'Hanafi Usul al-Fiqh & Legal Maxims',
+    ],
+  },
+];
+
+export const RESEARCH_DOMAINS = [
+  {
+    title: 'Seerat-un-Nabi ﷺ & Hadith Criticism',
+    description:
+      'Authentication, chain analysis (Jarh wa Ta’dil), and historical synthesis of Prophetic narrations across Mustadrak al-Hakim and classical Hadith canons.',
+  },
+  {
+    title: 'Uloom-ul-Quran & Tafseer',
+    description:
+      'Principles of Quranic sciences, contextual exegesis, and pedagogical application of Quranic teachings in university education.',
+  },
+  {
+    title: 'Tasawwuf & Post-Modernity',
+    description:
+      'Examining classical Islamic spirituality, ethical purification (Tazkiyah), and spiritual resilience in contemporary post-modern society.',
+  },
+  {
+    title: 'Interfaith Theology (Islam & Christianity)',
+    description:
+      'Comparative theological dialogue and textual analysis across Abrahamic scriptural traditions and foundational doctrines.',
+  },
+  {
+    title: 'Human Rights & Islamic Jurisprudence',
+    description:
+      'Comparative perspectives between Islamic legal principles (Maqasid al-Shariah) and contemporary international human rights frameworks.',
+  },
+  {
+    title: 'Islamic Educational Pedagogy',
+    description:
+      'Curriculum development, textbook design, and teacher training integrating religious seminaries with modern pedagogical standards (M.Ed./B.Ed.).',
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'numl-english',
+    title: 'English Short Summer Course (Level I)',
+    issuer: 'National University of Modern Languages (NUML), Islamabad',
+    period: 'June 19, 2014 – July 23, 2014 (5 Weeks)',
+    summary:
+      'Completed intensive academic English language training conducted by the Directorate of Academics, NUML Islamabad.',
+    image: '/images/cert-numl-english.webp',
+  },
+  {
+    id: 'computer-dcp',
+    title: 'Computer Diploma (D.C.P.) — Certificate of Honour',
+    issuer: 'Al-Karam Computer Lab, Dar-ul-Uloom Muhammadia Ghousia, Bhera',
+    period: 'September 15, 2001 – April 15, 2002',
+    summary:
+      'Seven-month diploma covering software applications, hardware installation, MS Office, InPage (Urdu publishing), and typing.',
+    image: '/images/cert-computer-diploma.webp',
+  },
+];
+
+export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
+  {
+    id: 'gal-phd',
+    title: 'Ph.D. in Islamic Studies Degree',
+    issuer: 'Government College University Faisalabad (GCUF)',
+    year: '2020 (Session 2014–2017)',
+    category: 'University Degrees',
+    image: '/images/cert-phd-degree.webp',
+    caption: 'Doctor of Philosophy in Islamic Studies • CGPA 3.28 / 4.00',
+  },
+  {
+    id: 'gal-mphil',
+    title: 'M.Phil. in Islamic Studies Degree',
+    issuer: 'Minhaj University Lahore (MUL)',
+    year: '2014 (Session 2009–2011)',
+    category: 'University Degrees',
+    image: '/images/cert-mphil-degree.webp',
+    caption: 'CGPA 3.56 / 4.00 (80.00%, Grade B+) • Thesis GPA 4.00',
+  },
+  {
+    id: 'gal-ba',
+    title: 'Bachelor of Arts (B.A.) Degree',
+    issuer: 'University of the Punjab, Lahore',
+    year: '2007 (Issued 2010)',
+    category: 'University Degrees',
+    image: '/images/cert-ba-degree.webp',
+    caption: 'First Division (487 / 800) with distinction in Arabic & Islamic Studies',
+  },
+  {
+    id: 'gal-hec',
+    title: 'HEC M.A. Equivalence Certificate',
+    issuer: 'Higher Education Commission (HEC), Islamabad',
+    year: 'August 18, 2010',
+    category: 'Islamic Sanads',
+    image: '/images/cert-hec-equivalence.webp',
+    caption: 'Shahadat-ul-Almia recognized as equivalent to M.A. Arabic & Islamic Studies',
+  },
+  {
+    id: 'gal-almia',
+    title: 'Shahadat-ul-Almia Degree',
+    issuer: 'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan',
+    year: '2006 / 1427 AH',
+    category: 'Islamic Sanads',
+    image: '/images/cert-almia-degree.webp',
+    caption: 'Grade Al-Mumtaz (Distinction) • Dar-ul-Uloom Jamia Hanfia Ghousia, Lahore',
+  },
+  {
+    id: 'gal-hifz',
+    title: 'Sanad Hifz-ul-Quran & Tajweed-o-Qira’at',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Lahore',
+    year: '2003–2005 (Issued 2008)',
+    category: 'Islamic Sanads',
+    image: '/images/cert-hifz-sanad.webp',
+    caption: 'Sanad-e-Fazilat for memorization & applied Qira’at of the Holy Quran',
+  },
+  {
+    id: 'gal-jamia',
+    title: 'Principal Experience Certificate',
+    issuer: 'Jamia Sher-e-Rabbani, Manawala',
+    year: 'June 2022 – Present',
+    category: 'Experience & Certifications',
+    image: '/images/cert-jamia-experience.webp',
+    caption: 'Certified service in the capacity of Principal at Jamia Sher-e-Rabbani',
+  },
+  {
+    id: 'gal-mcmt',
+    title: 'Lecturer Experience Certificate',
+    issuer: 'Minhaj College of Management & Technology (MCMT)',
+    year: 'Ref: MCM/139/26',
+    category: 'Experience & Certifications',
+    image: '/images/cert-mcmt-experience.webp',
+    caption: 'Experience certificate as Lecturer at MCMT Manawala',
+  },
+  {
+    id: 'gal-numl',
+    title: 'English Language Course Certificate',
+    issuer: 'NUML Islamabad',
+    year: 'June – July 2014',
+    category: 'Experience & Certifications',
+    image: '/images/cert-numl-english.webp',
+    caption: 'English Short Summer Course (Level I) • Serial No. 05',
+  },
+  {
+    id: 'gal-computer',
+    title: 'Computer Diploma (D.C.P.) Certificate of Honour',
+    issuer: 'Al-Karam Computer Lab, Bhera Sharif',
+    year: '2001 – 2002',
+    category: 'Experience & Certifications',
+    image: '/images/cert-computer-diploma.webp',
+    caption: 'Software applications, hardware installation, and Urdu/English typesetting',
+  },
+];
