@@ -5,36 +5,40 @@ import { AFFILIATIONS, PROFESSOR_PROFILE } from '@/data/profileData';
 
 export default function Footer() {
   return (
-    <footer
-      className="bg-white text-slate-700 mt-auto border-t-4 border-transparent shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.06)] print:hidden"
-      style={{ borderImage: 'linear-gradient(to right, #059669, #0d9488, #d97706) 1' }}
-    >
+    <footer className="bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 text-slate-200 mt-auto shadow-2xl print:hidden">
+      <div
+        className="h-1.5 w-full"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #34d399, #22d3ee, #a78bfa, #fbbf24, #f43f5e)',
+        }}
+      />
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 pb-8 sm:pb-10 border-b border-slate-200">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 pb-8 sm:pb-10 border-b border-white/15">
           {/* Column 1: Identity */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3 mb-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-teal-900 flex items-center justify-center text-amber-300 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center text-slate-950 shadow-md">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
-                <span className="block font-serif text-lg font-bold text-emerald-950 group-hover:text-emerald-700 transition-colors">
+                <span className="block font-serif text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
                   {PROFESSOR_PROFILE.shortName}
                 </span>
-                <span className="block text-[11px] font-semibold text-slate-500">
+                <span className="block text-[11px] font-semibold text-cyan-300">
                   Ph.D. Islamic Studies (GCUF)
                 </span>
               </div>
             </Link>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Academic portfolio documenting verified doctoral research, university teaching, educational pedagogy, and classical Islamic scholarship.
             </p>
           </div>
 
           {/* Column 2: Quick Navigation */}
           <div>
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900 pb-1.5">Portfolio Sections</h3>
-            <span className="h-[3px] w-14 sm:w-16 rounded-full bg-emerald-600 block mb-3 sm:mb-4" />
+            <h3 className="text-xs sm:text-sm font-bold text-white pb-1.5">Portfolio Sections</h3>
+            <span className="h-[3px] w-14 sm:w-16 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 block mb-3 sm:mb-4" />
             <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-sm">
               {[
                 { label: 'Home Overview', href: '/' },
@@ -47,7 +51,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-600 hover:text-emerald-800 font-medium transition-colors"
+                    className="text-slate-300 hover:text-amber-300 font-medium transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -58,13 +62,13 @@ export default function Footer() {
 
           {/* Column 3: Academic Affiliations */}
           <div>
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900 pb-1.5">Institutional Affiliations</h3>
-            <span className="h-[3px] w-14 sm:w-16 rounded-full bg-teal-600 block mb-3 sm:mb-4" />
+            <h3 className="text-xs sm:text-sm font-bold text-white pb-1.5">Institutional Affiliations</h3>
+            <span className="h-[3px] w-14 sm:w-16 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 block mb-3 sm:mb-4" />
             <ul className="space-y-2 sm:space-y-2.5 text-[11px] sm:text-xs">
               {AFFILIATIONS.map((aff) => (
                 <li key={aff.name} className="leading-snug">
-                  <span className="font-semibold text-slate-800 block">{aff.name}</span>
-                  <span className="text-slate-500">{aff.role}</span>
+                  <span className="font-semibold text-white block">{aff.name}</span>
+                  <span className="text-teal-200/80">{aff.role}</span>
                 </li>
               ))}
               <li>
@@ -72,7 +76,7 @@ export default function Footer() {
                   href={PROFESSOR_PROFILE.jamiaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-semibold mt-1 break-all"
+                  className="inline-flex items-center gap-1 text-emerald-300 hover:text-amber-300 font-semibold mt-1 break-all transition-colors"
                 >
                   <span>jamiashererabbani.com</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
@@ -83,38 +87,46 @@ export default function Footer() {
 
           {/* Column 4: Direct Contact */}
           <div className="col-span-2 lg:col-span-1">
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900 pb-1.5">Academic Contact</h3>
-            <span className="h-[3px] w-14 sm:w-16 rounded-full bg-amber-500 block mb-3 sm:mb-4" />
-            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3 text-[11px] sm:text-sm text-slate-600">
-              <li className="flex items-start gap-2">
-                <Phone className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
+            <h3 className="text-xs sm:text-sm font-bold text-white pb-1.5">Academic Contact</h3>
+            <span className="h-[3px] w-14 sm:w-16 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 block mb-3 sm:mb-4" />
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3 text-[11px] sm:text-sm text-slate-300">
+              <li className="flex items-start gap-2.5">
+                <span className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
+                  <Phone className="w-3.5 h-3.5" />
+                </span>
                 <a
                   href={PROFESSOR_PROFILE.phoneHref}
-                  className="hover:text-emerald-800 font-semibold text-slate-800"
+                  className="hover:text-emerald-300 font-semibold text-white mt-0.5"
                 >
                   {PROFESSOR_PROFILE.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <Mail className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+              <li className="flex items-start gap-2.5">
+                <span className="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                  <Mail className="w-3.5 h-3.5" />
+                </span>
                 <a
                   href={`mailto:${PROFESSOR_PROFILE.email}`}
-                  className="hover:text-emerald-800 break-all"
+                  className="hover:text-sky-300 break-all mt-0.5"
                 >
                   {PROFESSOR_PROFILE.email}
                 </a>
               </li>
-              <li className="col-span-2 lg:col-span-1 flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
-                <span>{PROFESSOR_PROFILE.locations}</span>
+              <li className="col-span-2 lg:col-span-1 flex items-start gap-2.5">
+                <span className="w-6 h-6 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-300 flex items-center justify-center shrink-0">
+                  <MapPin className="w-3.5 h-3.5" />
+                </span>
+                <span className="mt-0.5">{PROFESSOR_PROFILE.locations}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-500 text-center sm:text-left">
+        <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Dr. Farooq Ali. All academic records verified from official credentials.</p>
-          <p className="font-medium text-emerald-800">Islamic Studies • Research • Higher Education</p>
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 font-semibold text-amber-300">
+            Islamic Studies • Research • Higher Education
+          </span>
         </div>
       </div>
     </footer>
