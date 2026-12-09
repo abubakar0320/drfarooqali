@@ -57,6 +57,33 @@ export interface CredentialGalleryItem {
   caption: string;
 }
 
+export interface PublishedArticle {
+  id: string;
+  slug: string;
+  shortLabel: string;
+  title: string;
+  urduTitle: string;
+  authors: { name: string; affiliation: string; isPrimaryProfile?: boolean }[];
+  journal: string;
+  journalShort: 'CJSSR' | 'JIBAS';
+  recognition: string;
+  volumeIssue: string;
+  publishedDate: string;
+  year: '2025' | '2022';
+  pages: string;
+  pageCount: number;
+  issn?: string;
+  language: string;
+  category: string;
+  abstract: string;
+  keywords: string[];
+  pdfPath: string;
+  downloadFileName: string;
+  fileSizeLabel: string;
+  externalUrl?: string;
+  citationApa: string;
+}
+
 export const PROFESSOR_PROFILE = {
   shortName: 'Dr. Farooq Ali',
   fullName: 'Dr. Farooq Ali (Dr. Peer Abu Ahmad Farooq Ali Rabbani)',
@@ -72,6 +99,8 @@ export const PROFESSOR_PROFILE = {
   whatsappHref:
     'https://wa.me/923144081516?text=Assalamu%20Alaikum%20Dr.%20Farooq%20Ali%2C%20I%20would%20like%20to%20connect%20regarding%20an%20academic%20matter.',
   email: 'jamiashererabbani07@gmail.com',
+  orcidId: '0000-0003-3360-2713',
+  orcidUrl: 'https://orcid.org/0000-0003-3360-2713',
   jamiaUrl: 'https://www.jamiashererabbani.com',
   portraitImage: '/images/dr-farooq-portrait.webp',
 };
@@ -509,5 +538,203 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
     category: 'Experience & Certifications',
     image: '/images/cert-computer-diploma.webp',
     caption: 'Software applications, hardware installation, and Urdu/English typesetting',
+  },
+];
+
+export const PUBLISHED_ARTICLES: PublishedArticle[] = [
+  {
+    id: 'art-cjssr-june-2025',
+    slug: 'ai-in-islamic-studies-cjssr-2025',
+    shortLabel: 'AI in Islamic Studies',
+    title:
+      'Methodological and Jurisprudential Review of the Use of Artificial Intelligence in Islamic Studies: A Perspective on Research Methodology',
+    urduTitle:
+      'علومِ اسلامیہ میں مصنوعی ذہانت (Artificial Intelligence) کے استعمال کا منہجی و فقہی جائزہ (تحقیقی طریقہ کار کے تناظر میں)',
+    authors: [
+      {
+        name: 'Liaqat Ali Qadri',
+        affiliation: 'Ph.D. Scholar, Islamic Studies, NCBA&E Lahore',
+      },
+      {
+        name: 'Dr. Farooq Ali',
+        affiliation: 'Assistant Professor, Department of Islamic Studies, NCBA&E DHA Campus, Lahore',
+        isPrimaryProfile: true,
+      },
+    ],
+    journal: 'Contemporary Journal of Social Science Review (CJSSR)',
+    journalShort: 'CJSSR',
+    recognition: 'Peer-Reviewed Social Science Journal • ISSN Verified',
+    volumeIssue: 'Vol. 03, No. 02 (2025)',
+    publishedDate: 'June 2025',
+    year: '2025',
+    pages: 'pp. 1–22',
+    pageCount: 22,
+    issn: 'ISSN (E): 3006-1466 • ISSN (P): 3006-1458',
+    language: 'Urdu (English Abstract)',
+    category: 'Contemporary Fiqh & AI',
+    abstract:
+      'Artificial Intelligence (AI) has emerged as one of the most transformative technologies of the twenty-first century, significantly influencing academic disciplines including Islamic Studies. This study critically examines AI in Islamic Studies from the perspectives of Islamic research methodology (Manhaj al-Bahth) and Islamic jurisprudence (Fiqh). Exploring opportunities in Qur’anic studies, Hadith sciences, Fiqh, Tafsir, Arabic processing, and digital manuscript analysis, the research concludes that AI is fundamentally permissible (Mubah) as a supportive research assistant under qualified scholarly supervision—while emphasizing that machine outputs must always be verified against authentic primary Islamic sources and cannot replace human scholarly judgment in deriving rulings or issuing fatwas.',
+    keywords: [
+      'Artificial Intelligence',
+      'Islamic Studies',
+      'Research Methodology',
+      'Islamic Jurisprudence (Fiqh)',
+      'Tafsir & Hadith',
+      'Academic Ethics',
+      'Digital Humanities',
+    ],
+    pdfPath: '/articles/ai-in-islamic-studies-cjssr-june-2025.pdf',
+    downloadFileName: 'Dr-Farooq-Ali-AI-in-Islamic-Studies-CJSSR-June-2025.pdf',
+    fileSizeLabel: '915 KB',
+    citationApa:
+      'Qadri, L. A., & Ali, F. (2025). Methodological and jurisprudential review of the use of Artificial Intelligence in Islamic Studies: A perspective on research methodology. Contemporary Journal of Social Science Review (CJSSR), 3(2), 1–22.',
+  },
+  {
+    id: 'art-cjssr-march-2025',
+    slug: 'governance-justice-islamic-chinese-cjssr-2025',
+    shortLabel: 'Islamic & Chinese Governance',
+    title:
+      'A Comparative Study of the Systems of Governance and Justice in Islamic and Chinese Civilizations: A Historical and Intellectual Perspective',
+    urduTitle:
+      'اسلامی اور چینی تہذیب میں نظامِ حکمرانی اور عدل کا تقابلی مطالعہ: تاریخی و فکری تناظر میں',
+    authors: [
+      {
+        name: 'Liaqat Ali Qadri',
+        affiliation: 'Ph.D. Scholar, Islamic Studies, NCBA&E Lahore',
+      },
+      {
+        name: 'Dr. Farooq Ali',
+        affiliation: 'Assistant Professor, Department of Islamic Studies, NCBA&E DHA Campus, Lahore',
+        isPrimaryProfile: true,
+      },
+    ],
+    journal: 'Contemporary Journal of Social Science Review (CJSSR)',
+    journalShort: 'CJSSR',
+    recognition: 'Peer-Reviewed Social Science Journal • ISSN Verified',
+    volumeIssue: 'Vol. 03, No. 01 (2025)',
+    publishedDate: 'March 2025',
+    year: '2025',
+    pages: 'pp. 1–26',
+    pageCount: 26,
+    issn: 'ISSN (E): 3006-1466 • ISSN (P): 3006-1458',
+    language: 'Urdu (English Abstract)',
+    category: 'Comparative Civilizations & Law',
+    abstract:
+      'This study presents a comparative historical and intellectual analysis of the systems of governance and justice in Islamic and Chinese civilizations. It investigates foundational Islamic governance principles—divine sovereignty, justice (Adl), consultation (Shura), public trust (Amanah), accountability, equality, and institutions including Qada, Hisbah, and Mazalim—alongside classical Chinese philosophical traditions of Confucianism, Legalism, and the Mandate of Heaven. The comparative findings demonstrate how both civilizations prioritized moral leadership, legal order, and social stability while resting on distinct theological and philosophical foundations.',
+    keywords: [
+      'Islamic Civilization',
+      'Chinese Civilization',
+      'Governance & Justice',
+      'Shura & Accountability',
+      'Confucianism',
+      'Legalism',
+      'Mandate of Heaven',
+      'Islamic Political Thought',
+    ],
+    pdfPath: '/articles/governance-and-justice-islamic-chinese-cjssr-march-2025.pdf',
+    downloadFileName: 'Dr-Farooq-Ali-Governance-Justice-Islamic-Chinese-CJSSR-March-2025.pdf',
+    fileSizeLabel: '980 KB',
+    citationApa:
+      'Qadri, L. A., & Ali, F. (2025). A comparative study of the systems of governance and justice in Islamic and Chinese civilizations: A historical and intellectual perspective. Contemporary Journal of Social Science Review (CJSSR), 3(1), 1–26.',
+  },
+  {
+    id: 'art-jibas-dec-2022',
+    slug: 'hard-work-labor-seerah-jibas-2022',
+    shortLabel: 'Dignity of Labor & Seerah',
+    title:
+      'Importance of Hard Work and Labor in the Perspective of Seerah-e-Tayyabah',
+    urduTitle: 'محنت مزدوری کی اہمیت سیرتِ طیبہ ﷺ کی روشنی میں',
+    authors: [
+      {
+        name: 'Dr. Ghulam Abbas',
+        affiliation: 'Govt. H/S Nawab Bhoti, Toba Tek Singh',
+      },
+      {
+        name: 'Dr. Tabussam Raza',
+        affiliation: 'Visiting Lecturer, University of Okara',
+      },
+      {
+        name: 'Dr. Farooq Ali',
+        affiliation: 'Principal, Jamia Sher-e-Rabbani, Sheikhupura',
+        isPrimaryProfile: true,
+      },
+    ],
+    journal:
+      'The International Journal of Islamic Business, Administration and Social Sciences (JIBAS)',
+    journalShort: 'JIBAS',
+    recognition: 'HEC Approved (Y Category) • Trilingual Quarterly Journal',
+    volumeIssue: 'Vol. 02, No. 04 (Oct–Dec 2022)',
+    publishedDate: 'December 30, 2022',
+    year: '2022',
+    pages: 'pp. 35–52',
+    pageCount: 18,
+    language: 'Urdu (English Abstract)',
+    category: 'Seerah & Islamic Economics',
+    abstract:
+      'An analytical study exploring the dignity of labor, lawful earning, and professional excellence in the light of the Holy Qur’an and Seerah-e-Tayyabah (ﷺ). Examining physical, agricultural, industrial, commercial, and intellectual work as pillars of human civilization, the article highlights Prophetic injunctions safeguarding workers’ honor, fair compensation, and compassionate treatment—and presents a balanced comparative critique of Islamic labor principles alongside capitalist and socialist economic frameworks.',
+    keywords: [
+      'Seerah-e-Tayyabah',
+      'Dignity of Labor',
+      'Islamic Economics',
+      'Workers’ Rights',
+      'Lawful Trade & Profession',
+      'Social Responsibility',
+    ],
+    pdfPath: '/articles/hard-work-and-labor-seerah-jibas-2022.pdf',
+    downloadFileName: 'Dr-Farooq-Ali-Importance-of-Hard-Work-and-Labor-JIBAS-2022.pdf',
+    fileSizeLabel: '1.14 MB',
+    externalUrl: 'http://www.jibas.org/index.php/jibas/article/view/91',
+    citationApa:
+      'Abbas, G., Raza, T., & Ali, F. (2022). Importance of hard work and labor in the perspective of Seerah-e-Tayyabah. International Journal of Islamic Business, Administration and Social Sciences (JIBAS), 2(4), 35–52.',
+  },
+  {
+    id: 'art-jibas-sep-2022',
+    slug: 'student-rights-women-protection-seerah-jibas-2022',
+    shortLabel: 'Student & Women Protection',
+    title:
+      'Rights of Students Especially Women Protection in the Perspective of Seerah-e-Tayyabah',
+    urduTitle: 'طالبِ علم کے حقوق بالخصوص تحفظِ نسواں / طالبات: سیرتِ طیبہ کی روشنی میں',
+    authors: [
+      {
+        name: 'Dr. Ghulam Abbas',
+        affiliation: 'Govt. H/S Nawab Bhoti, Toba Tek Singh',
+      },
+      {
+        name: 'Dr. Tabussam Raza',
+        affiliation: 'Visiting Lecturer, University of Okara',
+      },
+      {
+        name: 'Dr. Farooq Ali',
+        affiliation: 'Principal, Jamia Sher-e-Rabbani, Sheikhupura',
+        isPrimaryProfile: true,
+      },
+    ],
+    journal:
+      'The International Journal of Islamic Business, Administration and Social Sciences (JIBAS)',
+    journalShort: 'JIBAS',
+    recognition: 'HEC Approved (Y Category) • Trilingual Quarterly Journal',
+    volumeIssue: 'Vol. 02, No. 03 (Jul–Sep 2022)',
+    publishedDate: 'September 30, 2022',
+    year: '2022',
+    pages: 'pp. 77–94',
+    pageCount: 18,
+    language: 'Urdu (English Abstract)',
+    category: 'Seerah & Educational Rights',
+    abstract:
+      'This research paper investigates students’ fundamental educational rights—with special focus on the dignity, honor, and protection of female students in educational institutions—through the lens of Seerat-un-Nabi (ﷺ) and the era of the Rightly Guided Caliphs. Grounded in authentic Qur’anic verses and Hadith narrations, it outlines intellectual and practical frameworks for equal educational opportunity, compassionate teacher-student mentorship, protection of minority students’ rights, and ethical character building in the modern social media era.',
+    keywords: [
+      'Women’s Protection',
+      'Student Rights',
+      'Seerat-e-Tayyaba',
+      'Educational Procedures',
+      'Character Building',
+      'Social Media Ethics',
+    ],
+    pdfPath: '/articles/student-rights-women-protection-seerah-jibas-2022.pdf',
+    downloadFileName: 'Dr-Farooq-Ali-Student-Rights-Women-Protection-JIBAS-2022.pdf',
+    fileSizeLabel: '1.17 MB',
+    externalUrl: 'http://www.jibas.org/index.php/jibas/article/view/89',
+    citationApa:
+      'Abbas, G., Raza, T., & Ali, F. (2022). Rights of student specially women protection in the perspective of Seerah-e-Tayyabah. International Journal of Islamic Business, Administration and Social Sciences (JIBAS), 2(3), 77–94.',
   },
 ];

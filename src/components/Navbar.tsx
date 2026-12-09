@@ -33,6 +33,11 @@ const NAV_LINKS = [
     activeClass: 'bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-sm',
   },
   {
+    label: 'Articles',
+    href: '/articles',
+    activeClass: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm',
+  },
+  {
     label: 'Credentials',
     href: '/credentials',
     activeClass: 'bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow-sm',
@@ -109,7 +114,7 @@ export default function Navbar() {
       <nav className="bg-gradient-to-r from-emerald-900 via-teal-800 to-indigo-900 text-white border-t border-white/10 shadow-md">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="hidden lg:flex items-center justify-between h-12">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5 xl:gap-1">
               {NAV_LINKS.map((item) => {
                 const isActive =
                   pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
@@ -117,7 +122,7 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all relative ${
+                    className={`px-2.5 xl:px-3.5 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-all relative ${
                       isActive
                         ? item.activeClass
                         : 'text-white/90 hover:text-white hover:bg-white/15'
@@ -168,9 +173,16 @@ export default function Navbar() {
                   );
                 })}
                 <Link
-                  href="/credentials"
+                  href="/articles"
                   onClick={() => setMobileOpen(false)}
                   className="px-3 py-2 rounded-lg text-xs font-bold text-center bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-sm"
+                >
+                  Read Articles (4 PDFs)
+                </Link>
+                <Link
+                  href="/credentials"
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2 rounded-lg text-xs font-bold text-center bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-sm"
                 >
                   Verified Degrees
                 </Link>

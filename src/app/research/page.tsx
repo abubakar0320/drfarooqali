@@ -1,14 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
+  ArrowRight,
   BookOpen,
+  BookOpenCheck,
   CheckCircle2,
   ChevronRight,
   Compass,
   ScrollText,
   Sparkles,
 } from 'lucide-react';
-import { RESEARCH_DOMAINS, RESEARCH_HIGHLIGHTS } from '@/data/profileData';
+import {
+  PUBLISHED_ARTICLES,
+  RESEARCH_DOMAINS,
+  RESEARCH_HIGHLIGHTS,
+} from '@/data/profileData';
 
 export const metadata: Metadata = {
   title: 'Research & Dissertation',
@@ -224,6 +230,82 @@ export default function ResearchPage() {
                   <p className="text-[10px] sm:text-sm text-slate-700 leading-relaxed">
                     {domain.description}
                   </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Published Peer-Reviewed Research Articles — Direct Inline PDF Links */}
+        <div className="bg-gradient-to-br from-emerald-100/85 via-white to-teal-100/70 rounded-2xl sm:rounded-3xl border-2 border-emerald-300 p-4 sm:p-8 shadow-lg">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5 sm:mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-1 rounded-full shadow-sm mb-2">
+                <BookOpenCheck className="w-3.5 h-3.5" />
+                <span>Peer-Reviewed Journal Publications ({PUBLISHED_ARTICLES.length})</span>
+              </span>
+              <h2 className="font-serif text-xl sm:text-3xl font-bold text-slate-900">
+                Published Research Articles — Read Full PDF Online
+              </h2>
+            </div>
+            <Link
+              href="/articles"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all w-fit"
+            >
+              <span>Open Articles PDF Reader</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
+            {PUBLISHED_ARTICLES.map((article, idx) => {
+              const cardStyles = [
+                'border-emerald-200 hover:border-emerald-400 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/50',
+                'border-indigo-200 hover:border-indigo-400 bg-gradient-to-br from-indigo-50/80 via-white to-blue-50/50',
+                'border-amber-200 hover:border-amber-400 bg-gradient-to-br from-amber-50/80 via-white to-orange-50/50',
+                'border-rose-200 hover:border-rose-400 bg-gradient-to-br from-rose-50/80 via-white to-fuchsia-50/50',
+              ][idx % 4];
+              return (
+                <div
+                  key={article.id}
+                  className={`rounded-2xl border-2 p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${cardStyles}`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                      <span className="text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300">
+                        {article.journalShort} • {article.publishedDate}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-semibold text-slate-600">
+                        {article.pageCount} Pages • {article.pages}
+                      </span>
+                    </div>
+                    <p
+                      dir="rtl"
+                      lang="ur"
+                      className="text-xs sm:text-sm font-bold text-emerald-950 text-right leading-relaxed mb-1.5 line-clamp-2"
+                    >
+                      {article.urduTitle}
+                    </p>
+                    <h3 className="font-serif text-sm sm:text-lg font-bold text-slate-950 leading-snug mb-1.5">
+                      {article.title}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-slate-600 font-medium mb-3">
+                      {article.journal} • {article.volumeIssue}
+                    </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                    <span className="text-[10px] sm:text-xs font-semibold text-slate-600">
+                      {article.category}
+                    </span>
+                    <Link
+                      href={`/articles?article=${article.slug}#pdf-reader`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-bold shadow-xs transition-all shrink-0"
+                    >
+                      <BookOpenCheck className="w-3.5 h-3.5" />
+                      <span>Read PDF</span>
+                    </Link>
+                  </div>
                 </div>
               );
             })}

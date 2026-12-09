@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  BookOpenCheck,
   Briefcase,
   Building2,
   CheckCircle2,
@@ -22,6 +23,7 @@ import {
   EXPERIENCE_LIST,
   HERO_HIGHLIGHTS,
   PROFESSOR_PROFILE,
+  PUBLISHED_ARTICLES,
   RESEARCH_HIGHLIGHTS,
 } from '@/data/profileData';
 
@@ -184,6 +186,13 @@ export default function HomePage() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
+                  href="/articles"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-500/85 to-teal-500/85 hover:from-emerald-400 hover:to-teal-400 text-white border border-emerald-200/40 font-semibold text-xs sm:text-sm transition-all shadow-md"
+                >
+                  <BookOpenCheck className="w-4 h-4 text-amber-200 shrink-0" />
+                  <span>Read Articles</span>
+                </Link>
+                <Link
                   href="/credentials"
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-violet-600/80 to-indigo-600/80 hover:from-violet-500 hover:to-indigo-500 text-white border border-violet-300/40 font-semibold text-xs sm:text-sm transition-all shadow-md"
                 >
@@ -192,7 +201,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-gradient-to-r from-cyan-500/80 to-teal-500/80 hover:from-cyan-400 hover:to-teal-400 text-white border border-cyan-200/40 font-semibold text-xs sm:text-sm transition-all shadow-md"
+                  className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-gradient-to-r from-cyan-500/80 to-sky-500/80 hover:from-cyan-400 hover:to-sky-400 text-white border border-cyan-200/40 font-semibold text-xs sm:text-sm transition-all shadow-md"
                 >
                   <Mail className="w-4 h-4 text-amber-200 shrink-0" />
                   <span>Contact</span>
@@ -405,6 +414,89 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4B. PUBLISHED RESEARCH ARTICLES — Direct Inline PDF Reader Showcase */}
+      <section className="py-10 sm:py-16 bg-gradient-to-br from-emerald-100/80 via-teal-50 to-cyan-100/75 border-b border-emerald-200">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6 sm:mb-10">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-1 rounded-full shadow-sm mb-2.5">
+                <BookOpenCheck className="w-3.5 h-3.5" />
+                Peer-Reviewed Journal Publications ({PUBLISHED_ARTICLES.length})
+              </span>
+              <h2 className="font-serif text-xl sm:text-4xl font-bold text-slate-900">
+                Published Research Articles — Read Full PDFs Online
+              </h2>
+            </div>
+            <Link
+              href="/articles"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-emerald-300 text-xs sm:text-sm font-bold text-emerald-900 hover:bg-emerald-700 hover:text-white transition-all shadow-xs w-fit"
+            >
+              <span>Open Live PDF Reader</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6">
+            {PUBLISHED_ARTICLES.map((article, idx) => {
+              const theme = HOME_EXPERIENCE_THEMES[idx % HOME_EXPERIENCE_THEMES.length];
+              return (
+                <div
+                  key={article.id}
+                  className={`relative overflow-hidden rounded-2xl border-2 p-4 sm:p-6 pt-5 sm:pt-7 shadow-md hover:shadow-xl transition-all flex flex-col justify-between min-w-0 ${theme.card}`}
+                >
+                  <div className={`absolute top-0 inset-x-0 h-1.5 ${theme.topBar}`} />
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
+                      <span
+                        className={`text-[10px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-2xs ${theme.activeBadge}`}
+                      >
+                        {article.journalShort} • {article.publishedDate}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-semibold text-slate-700 bg-white/90 border border-slate-300/80 px-2.5 py-0.5 rounded-full">
+                        {article.pageCount} Pages • {article.category}
+                      </span>
+                    </div>
+
+                    <p
+                      dir="rtl"
+                      lang="ur"
+                      className="text-sm sm:text-base font-bold text-slate-900 text-right leading-relaxed bg-white/80 border border-slate-200/80 rounded-xl px-3 py-1.5 mb-2 line-clamp-2"
+                    >
+                      {article.urduTitle}
+                    </p>
+
+                    <h3 className="font-serif text-sm sm:text-xl font-bold text-slate-950 mb-1.5 leading-snug">
+                      {article.title}
+                    </h3>
+
+                    <p className={`text-[11px] sm:text-xs font-bold mb-2 ${theme.institution}`}>
+                      {article.journal} • {article.volumeIssue}
+                    </p>
+
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed line-clamp-3 mb-4">
+                      {article.abstract}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] sm:text-xs font-semibold text-slate-600 truncate">
+                      {article.recognition}
+                    </span>
+                    <Link
+                      href={`/articles?article=${article.slug}#pdf-reader`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-bold shadow-sm transition-all shrink-0"
+                    >
+                      <BookOpenCheck className="w-3.5 h-3.5" />
+                      <span>Read Full PDF</span>
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
