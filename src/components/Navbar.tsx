@@ -139,7 +139,7 @@ export default function Navbar() {
                 href="/credentials"
                 className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold border border-violet-300/40 shadow-sm transition-all"
               >
-                Verified Degrees
+                All 22 Documents
               </Link>
               <Link
                 href="/contact"
@@ -184,7 +184,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="px-3 py-2 rounded-lg text-xs font-bold text-center bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-sm"
                 >
-                  Verified Degrees
+                  All 22 Documents
                 </Link>
               </div>
 

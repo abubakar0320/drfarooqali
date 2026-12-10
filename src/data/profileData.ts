@@ -52,7 +52,10 @@ export interface CredentialGalleryItem {
   title: string;
   issuer: string;
   year: string;
-  category: 'University Degrees' | 'Islamic Sanads' | 'Experience & Certifications';
+  category:
+    | 'University Degrees & Transcripts'
+    | 'Islamic Sanads & Boards'
+    | 'Experience & Certifications';
   image: string;
   caption: string;
 }
@@ -109,7 +112,7 @@ export const HERO_HIGHLIGHTS = [
   { label: 'Ph.D. CGPA (GCUF)', value: '3.28 / 4.00' },
   { label: 'M.Phil. CGPA (MUL)', value: '3.56 / 4.00' },
   { label: 'Teaching Service', value: '17+ Years' },
-  { label: 'Academic Degrees & Sanads', value: '10 Verified' },
+  { label: 'Verified Documents', value: '22 Scans' },
 ];
 
 export const AFFILIATIONS = [
@@ -186,6 +189,7 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
     score: '733 / 1200 (61%, Grade B)',
     highlight: '36 Credit Hours Professional Pedagogy',
     category: 'Teacher Education',
+    certificateImage: '/images/cert-med-transcript.webp',
     coursework: [
       { title: 'Foundations, Higher & Secondary Education', detail: 'Course Codes 0831, 0828, 0827' },
       { title: 'Educational Research & Psychology', detail: 'Course Codes 0837, 0840' },
@@ -203,6 +207,7 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
     score: '577 / 900 (64%, Grade B)',
     highlight: 'Workshop & Teaching Practice: 97 / 100',
     category: 'Teacher Education',
+    certificateImage: '/images/cert-bed-result.webp',
     coursework: [
       { title: 'Teaching of Islamiat & Teaching of Urdu', detail: 'Course Codes 0654, 0658' },
       { title: 'School Organization, Evaluation & Research', detail: 'Course Codes 0513, 0514' },
@@ -248,6 +253,7 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
     score: '314 / 600 (2nd Division)',
     highlight: 'Six Specialized Papers in Classical Arabic Literature & Grammar',
     category: 'Board & Foundation',
+    certificateImage: '/images/cert-fazil-arabic.webp',
   },
   {
     id: 'hifz-sanad',
@@ -269,6 +275,7 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
     score: 'F.A. 668/1100 (Grade B) • Matric Science 464/850',
     highlight: 'High Distinctions in Arabic (154/200) & Islamic Studies (133/200)',
     category: 'Board & Foundation',
+    certificateImage: '/images/cert-12th-result.webp',
   },
 ];
 
@@ -289,6 +296,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
       'Maintain strong academic rigor, collaborative faculty collegiality, and student mentorship.',
       'Bridge classical Islamic textual methodology with critical modern university discourse.',
     ],
+    certificateImage: '/images/cert-ncbae-experience.webp',
   },
   {
     id: 'jamia-shere-rabbani',
@@ -324,6 +332,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
       'Curriculum execution, examination assessment, and holistic student discipline and character formation.',
       'Applied B.Ed. and M.Ed. instructional methodologies in secondary education.',
     ],
+    certificateImage: '/images/cert-govt-school-experience.webp',
   },
   {
     id: 'mcmt-manawala',
@@ -449,82 +458,211 @@ export const CERTIFICATIONS: CertificationItem[] = [
 ];
 
 export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
+  // --- 1. UNIVERSITY DEGREES & TRANSCRIPTS (8) ---
   {
     id: 'gal-phd',
     title: 'Ph.D. in Islamic Studies Degree',
     issuer: 'Government College University Faisalabad (GCUF)',
     year: '2020 (Session 2014–2017)',
-    category: 'University Degrees',
+    category: 'University Degrees & Transcripts',
     image: '/images/cert-phd-degree.webp',
     caption: 'Doctor of Philosophy in Islamic Studies • CGPA 3.28 / 4.00',
+  },
+  {
+    id: 'gal-phd-transcript',
+    title: 'Ph.D. Official Academic Transcript',
+    issuer: 'Government College University Faisalabad (GCUF)',
+    year: 'Issued Dec 15, 2020',
+    category: 'University Degrees & Transcripts',
+    image: '/images/cert-phd-transcript.webp',
+    caption:
+      'Reg. 2014-GCUF-010318 • Coursework & Doctoral Thesis Qualified (CGPA 3.28 / 69.17%)',
   },
   {
     id: 'gal-mphil',
     title: 'M.Phil. in Islamic Studies Degree',
     issuer: 'Minhaj University Lahore (MUL)',
     year: '2014 (Session 2009–2011)',
-    category: 'University Degrees',
+    category: 'University Degrees & Transcripts',
     image: '/images/cert-mphil-degree.webp',
     caption: 'CGPA 3.56 / 4.00 (80.00%, Grade B+) • Thesis GPA 4.00',
+  },
+  {
+    id: 'gal-mphil-transcript',
+    title: 'M.Phil. Official Transcript',
+    issuer: 'Minhaj University Lahore (MUL)',
+    year: 'Issued Aug 06, 2014',
+    category: 'University Degrees & Transcripts',
+    image: '/images/cert-mphil-transcript.webp',
+    caption:
+      '800 / 1000 (80%, CGPA 3.56, Grade B+) • Thesis/Viva Voce 172/200 (GPA 4.00) • 32 Credit Hours',
+  },
+  {
+    id: 'gal-med-transcript',
+    title: 'M.Ed. (Teacher Education) Transcript / Result Card',
+    issuer: 'Allama Iqbal Open University (AIOU), Islamabad',
+    year: 'Result Declared Mar 14, 2012',
+    category: 'University Degrees & Transcripts',
+    image: '/images/cert-med-transcript.webp',
+    caption:
+      'Master of Education (Teacher Education) • 36 Credit Hours • 733 / 1200 (61%, Grade B)',
+  },
+  {
+    id: 'gal-bed-result',
+    title: 'B.Ed. (Bachelor of Education) Result Card',
+    issuer: 'Allama Iqbal Open University (AIOU), Islamabad',
+    year: 'Result Declared Feb 10, 2010',
+    category: 'University Degrees & Transcripts',
+    image: '/images/cert-bed-result.webp',
+    caption:
+      'Bachelor of Education • 577 / 900 (64%, Grade B) • Workshop & Teaching Practice: 97 / 100',
   },
   {
     id: 'gal-ba',
     title: 'Bachelor of Arts (B.A.) Degree',
     issuer: 'University of the Punjab, Lahore',
-    year: '2007 (Issued 2010)',
-    category: 'University Degrees',
+    year: '2007 (Issued May 31, 2010)',
+    category: 'University Degrees & Transcripts',
     image: '/images/cert-ba-degree.webp',
     caption: 'First Division (487 / 800) with distinction in Arabic & Islamic Studies',
   },
+  {
+    id: 'gal-ba-result',
+    title: 'Bachelor of Arts (B.A.) Result Intimation Card',
+    issuer: 'University of the Punjab, Lahore',
+    year: 'Dated Dec 29, 2007',
+    category: 'University Degrees & Transcripts',
+    image: '/images/cert-ba-result.webp',
+    caption:
+      'First Division (487 / 800) • Arabic 167/200, Islamic Studies 121/200, Persian 85/100',
+  },
+
+  // --- 2. ISLAMIC SANADS & BOARDS (8) ---
   {
     id: 'gal-hec',
     title: 'HEC M.A. Equivalence Certificate',
     issuer: 'Higher Education Commission (HEC), Islamabad',
     year: 'August 18, 2010',
-    category: 'Islamic Sanads',
+    category: 'Islamic Sanads & Boards',
     image: '/images/cert-hec-equivalence.webp',
-    caption: 'Shahadat-ul-Almia recognized as equivalent to M.A. Arabic & Islamic Studies',
+    caption:
+      'Ref: 8-16/HEC/A&A/2010/5485 • Shahadat-ul-Almia recognized as equivalent to M.A. Arabic & Islamic Studies',
   },
   {
     id: 'gal-almia',
-    title: 'Shahadat-ul-Almia Degree',
+    title: 'Shahadat-ul-Almia Degree (Sanad)',
     issuer: 'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan',
     year: '2006 / 1427 AH',
-    category: 'Islamic Sanads',
+    category: 'Islamic Sanads & Boards',
     image: '/images/cert-almia-degree.webp',
-    caption: 'Grade Al-Mumtaz (Distinction) • Dar-ul-Uloom Jamia Hanfia Ghousia, Lahore',
+    caption:
+      'Grade Al-Mumtaz (Distinction) • Dar-ul-Uloom Jamia Hanfia Ghousia, Lahore',
+  },
+  {
+    id: 'gal-almia-tanzim-result',
+    title: 'Shahadat-ul-Almia Result Card (Tanzeem-ul-Madaris)',
+    issuer: 'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan, Lahore',
+    year: 'Issued Nov 30, 2006',
+    category: 'Islamic Sanads & Boards',
+    image: '/images/cert-almia-tanzim-result.webp',
+    caption:
+      '452 / 700 (Grade Al-Mumtaz) • Sihah Sittah, Muwatta Imam Malik & Maqala',
+  },
+  {
+    id: 'gal-almia-bhera-result',
+    title: 'Shahadat-ul-Almia Result Card (Bhera Sharif)',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif (Sargodha)',
+    year: 'Issued Jun 22, 2009',
+    category: 'Islamic Sanads & Boards',
+    image: '/images/cert-almia-bhera-result.webp',
+    caption:
+      '423 / 700 (First Division) • Bukhari, Muslim, Tirmidhi, Usul al-Hadith/Fiqh & Maqala 70/100',
   },
   {
     id: 'gal-hifz',
     title: 'Sanad Hifz-ul-Quran & Tajweed-o-Qira’at',
-    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Lahore',
-    year: '2003–2005 (Issued 2008)',
-    category: 'Islamic Sanads',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Data Nagar, Lahore',
+    year: '2003–2005 (Issued Dec 30, 2008)',
+    category: 'Islamic Sanads & Boards',
     image: '/images/cert-hifz-sanad.webp',
-    caption: 'Sanad-e-Fazilat for memorization & applied Qira’at of the Holy Quran',
+    caption:
+      'Sanad-e-Fazilat for complete memorization & applied Qira’at of the Holy Quran',
+  },
+  {
+    id: 'gal-fazil-arabic',
+    title: 'Fazil Arabic (Languages Examination) Certificate',
+    issuer: 'Board of Intermediate & Secondary Education (BISE), Lahore',
+    year: 'Annual Examination 2006',
+    category: 'Islamic Sanads & Boards',
+    image: '/images/cert-fazil-arabic.webp',
+    caption:
+      'Roll No. 150901 • 314 / 600 across six specialized Classical Arabic papers',
+  },
+  {
+    id: 'gal-12th-result',
+    title: 'Intermediate (F.A. Humanities) Result Card',
+    issuer: 'Board of Intermediate & Secondary Education (BISE), Lahore',
+    year: 'August 20, 2005',
+    category: 'Islamic Sanads & Boards',
+    image: '/images/cert-12th-result.webp',
+    caption:
+      '668 / 1100 (Grade B) • High distinctions in Arabic (154/200) & Islamic Studies (133/200)',
+  },
+  {
+    id: 'gal-10th-result',
+    title: 'Matriculation (Secondary School Science) Result Card',
+    issuer: 'BISE Lahore • Govt. High School Manawala (Sheikhupura)',
+    year: 'June 28, 1999',
+    category: 'Islamic Sanads & Boards',
+    image: '/images/cert-10th-result.webp',
+    caption:
+      'Annual Examination 1999 (Science Group, Regular) • 464 / 850 (Mathematics 78/100)',
+  },
+
+  // --- 3. EXPERIENCE & CERTIFICATIONS (6) ---
+  {
+    id: 'gal-ncbae',
+    title: 'Assistant Professor Experience Certificate (NCBA&E)',
+    issuer: 'National College of Business Administration & Economics (NCBA&E), DHA Lahore',
+    year: 'July 11, 2023 – Present',
+    category: 'Experience & Certifications',
+    image: '/images/cert-ncbae-experience.webp',
+    caption:
+      'Ref: HR/06102026-1 • Certified service as Assistant Professor, Dept. of Islamic Studies (CNIC protected)',
   },
   {
     id: 'gal-jamia',
-    title: 'Principal Experience Certificate',
+    title: 'Principal Experience Certificate (Jamia Sher-e-Rabbani)',
     issuer: 'Jamia Sher-e-Rabbani, Manawala',
-    year: 'June 2022 – Present',
+    year: 'June 20, 2022 – Present',
     category: 'Experience & Certifications',
     image: '/images/cert-jamia-experience.webp',
-    caption: 'Certified service in the capacity of Principal at Jamia Sher-e-Rabbani',
+    caption:
+      'Certified service in the capacity of Principal at Jamia Sher-e-Rabbani',
+  },
+  {
+    id: 'gal-govt-school',
+    title: '17+ Years Permanent Teacher Service Certificate',
+    issuer: 'Education Dept., Govt. High School Wali Pur Bura (Nankana Sahib)',
+    year: 'July 24, 2009 – Present',
+    category: 'Experience & Certifications',
+    image: '/images/cert-govt-school-experience.webp',
+    caption:
+      'Ref #56 • EMIS Code: 35530037 • Permanent Teacher since July 2009 (CNIC protected)',
   },
   {
     id: 'gal-mcmt',
-    title: 'Lecturer Experience Certificate',
-    issuer: 'Minhaj College of Management & Technology (MCMT)',
+    title: 'Lecturer Experience Certificate (MCMT)',
+    issuer: 'Minhaj College of Management & Technology (MCMT), Manawala',
     year: 'Ref: MCM/139/26',
     category: 'Experience & Certifications',
     image: '/images/cert-mcmt-experience.webp',
-    caption: 'Experience certificate as Lecturer at MCMT Manawala',
+    caption: 'Official experience certificate as Lecturer at MCMT Manawala',
   },
   {
     id: 'gal-numl',
-    title: 'English Language Course Certificate',
-    issuer: 'NUML Islamabad',
+    title: 'English Language Course Certificate (NUML)',
+    issuer: 'National University of Modern Languages (NUML), Islamabad',
     year: 'June – July 2014',
     category: 'Experience & Certifications',
     image: '/images/cert-numl-english.webp',
@@ -533,11 +671,12 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
   {
     id: 'gal-computer',
     title: 'Computer Diploma (D.C.P.) Certificate of Honour',
-    issuer: 'Al-Karam Computer Lab, Bhera Sharif',
+    issuer: 'Al-Karam Computer Lab, Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif',
     year: '2001 – 2002',
     category: 'Experience & Certifications',
     image: '/images/cert-computer-diploma.webp',
-    caption: 'Software applications, hardware installation, and Urdu/English typesetting',
+    caption:
+      'Software applications, hardware installation, MS Office, and Urdu/English typesetting',
   },
 ];
 

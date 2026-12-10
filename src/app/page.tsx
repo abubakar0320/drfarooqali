@@ -14,11 +14,14 @@ import {
   GraduationCap,
   Mail,
   MapPin,
+  Maximize2,
   ScrollText,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import {
   AFFILIATIONS,
+  CREDENTIAL_GALLERY,
   EDUCATION_TIMELINE,
   EXPERIENCE_LIST,
   HERO_HIGHLIGHTS,
@@ -136,6 +139,46 @@ const HOME_EDU_CARD_THEMES = [
   },
 ];
 
+const HOME_EXP_DOC_IDS: Record<string, string> = {
+  'ncbae-lahore': 'gal-ncbae',
+  'jamia-shere-rabbani': 'gal-jamia',
+  'govt-high-school': 'gal-govt-school',
+  'mcmt-manawala': 'gal-mcmt',
+};
+
+const HOME_EDU_DOC_IDS: Record<string, string> = {
+  'phd-gcuf': 'gal-phd',
+  'mphil-mul': 'gal-mphil',
+  'med-aiou': 'gal-med-transcript',
+  'bed-aiou': 'gal-bed-result',
+  'almia-hec': 'gal-hec',
+  'ba-pu': 'gal-ba',
+};
+
+const HOME_DOC_CATEGORY_STYLES: Record<
+  string,
+  { badge: string; border: string; issuer: string; shortLabel: string }
+> = {
+  'University Degrees & Transcripts': {
+    badge: 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white',
+    border: 'border-indigo-200 hover:border-indigo-400 bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/50',
+    issuer: 'text-indigo-800',
+    shortLabel: 'Degree / Transcript',
+  },
+  'Islamic Sanads & Boards': {
+    badge: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white',
+    border: 'border-emerald-200 hover:border-emerald-400 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/50',
+    issuer: 'text-emerald-800',
+    shortLabel: 'Sanad / Board',
+  },
+  'Experience & Certifications': {
+    badge: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white',
+    border: 'border-amber-200 hover:border-amber-400 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/50',
+    issuer: 'text-amber-900',
+    shortLabel: 'Experience / Cert',
+  },
+};
+
 export default function HomePage() {
   const doctoralWork = RESEARCH_HIGHLIGHTS[0];
 
@@ -197,7 +240,7 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-violet-600/80 to-indigo-600/80 hover:from-violet-500 hover:to-indigo-500 text-white border border-violet-300/40 font-semibold text-xs sm:text-sm transition-all shadow-md"
                 >
                   <FileCheck2 className="w-4 h-4 text-amber-300 shrink-0" />
-                  <span>Verified Degrees</span>
+                  <span>All 22 Documents</span>
                 </Link>
                 <Link
                   href="/contact"
@@ -352,8 +395,17 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="pt-2.5 sm:pt-3 border-t border-slate-200/80 text-[10px] sm:text-xs text-slate-600 font-medium break-words">
+                  <div className="pt-2.5 sm:pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs text-slate-600 font-medium break-words">
                     <span>{exp.referenceNote}</span>
+                    {HOME_EXP_DOC_IDS[exp.id] && (
+                      <Link
+                        href={`/credentials?doc=${HOME_EXP_DOC_IDS[exp.id]}#document-viewer`}
+                        className={`inline-flex items-center gap-1 font-bold hover:underline shrink-0 ${theme.institution}`}
+                      >
+                        <FileCheck2 className="w-3.5 h-3.5" />
+                        <span>View Certificate</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               );
@@ -553,13 +605,109 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="pt-2.5 mt-2 sm:mt-3 border-t border-slate-200/70 space-y-0.5 sm:space-y-1">
+                  <div className="pt-2.5 mt-2 sm:mt-3 border-t border-slate-200/70 space-y-1">
                     <p className="text-[10px] sm:text-xs font-bold text-slate-900 leading-snug">{edu.score}</p>
                     <p className={`text-[10px] sm:text-xs font-semibold leading-snug ${cardTheme.highlight}`}>
                       {edu.highlight}
                     </p>
+                    {HOME_EDU_DOC_IDS[edu.id] && (
+                      <Link
+                        href={`/credentials?doc=${HOME_EDU_DOC_IDS[edu.id]}#document-viewer`}
+                        className={`inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold pt-0.5 hover:underline ${cardTheme.institution}`}
+                      >
+                        <FileCheck2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        <span>Inspect Scan</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5B. ALL 22 VERIFIED OFFICIAL DOCUMENTS — Complete Public Archive Showcase */}
+      <section className="py-10 sm:py-16 bg-gradient-to-br from-slate-100 via-indigo-50/70 to-amber-50/75 border-b border-indigo-200">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-3.5 py-1 rounded-full shadow-sm mb-2.5">
+                <FileCheck2 className="w-3.5 h-3.5" />
+                Complete Verified Archive • {CREDENTIAL_GALLERY.length} Official Scans
+              </span>
+              <h2 className="font-serif text-xl sm:text-4xl font-bold text-slate-900">
+                All {CREDENTIAL_GALLERY.length} Verified Degrees, Transcripts, Sanads &amp; Service Certificates
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Click any document below to open it full-screen inside the live interactive document viewer. Personal CNIC scans are excluded and CNIC numbers on service letters are masked for privacy.
+              </p>
+            </div>
+            <Link
+              href="/credentials#document-viewer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white text-xs sm:text-sm font-bold shadow-md transition-all w-fit shrink-0"
+            >
+              <Maximize2 className="w-4 h-4 text-amber-300" />
+              <span>Open Live Document Viewer</span>
+            </Link>
+          </div>
+
+          <div className="rounded-xl bg-sky-100/90 border border-sky-300 px-3.5 py-2.5 mb-5 flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-sky-950">
+            <ShieldCheck className="w-4 h-4 text-sky-700 shrink-0" />
+            <span>
+              8 University Degrees &amp; Transcripts • 8 Islamic Sanads &amp; Board Result Cards • 6 Institutional Experience &amp; Course Certificates — CNIC Protected
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            {CREDENTIAL_GALLERY.map((doc, idx) => {
+              const docStyle =
+                HOME_DOC_CATEGORY_STYLES[doc.category] ??
+                HOME_DOC_CATEGORY_STYLES['University Degrees & Transcripts'];
+              return (
+                <Link
+                  key={doc.id}
+                  href={`/credentials?doc=${doc.id}#document-viewer`}
+                  className={`group rounded-2xl border-2 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col min-w-0 ${docStyle.border}`}
+                >
+                  <div className="relative w-full aspect-[4/3] bg-slate-900 overflow-hidden">
+                    <Image
+                      src={doc.image}
+                      alt={doc.title}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 280px"
+                      className="object-contain p-1.5 group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                    <div className="absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between gap-1 pointer-events-none">
+                      <span
+                        className={`text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm truncate ${docStyle.badge}`}
+                      >
+                        #{idx + 1} • {docStyle.shortLabel}
+                      </span>
+                      <span className="p-1 rounded-md bg-black/65 text-white border border-white/25 shrink-0">
+                        <Maximize2 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[9px] sm:text-[11px] font-bold text-slate-500 block">
+                        {doc.year}
+                      </span>
+                      <h3 className="font-serif text-[11px] sm:text-sm font-bold text-slate-950 leading-snug mt-0.5 line-clamp-2 group-hover:text-indigo-800 transition-colors">
+                        {doc.title}
+                      </h3>
+                      <p className={`text-[10px] sm:text-[11px] font-semibold mt-0.5 line-clamp-1 ${docStyle.issuer}`}>
+                        {doc.issuer}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-slate-700 group-hover:text-indigo-700 mt-2 pt-1.5 border-t border-slate-200/70">
+                      <span>Inspect Full Scan</span>
+                      <ChevronRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </Link>
               );
             })}
           </div>
@@ -593,7 +741,7 @@ export default function HomePage() {
                 href="/credentials"
                 className="px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:from-fuchsia-400 hover:to-purple-500 text-white border border-fuchsia-300/40 font-semibold text-xs sm:text-sm shadow-lg transition-all text-center"
               >
-                Certificates
+                All 22 Documents
               </Link>
             </div>
           </div>

@@ -78,6 +78,13 @@ const COURSE_TILE_THEMES = [
   'bg-gradient-to-br from-orange-200/80 to-red-100 border-orange-300 text-orange-950',
 ];
 
+const EXPERIENCE_DOC_IDS: Record<string, string> = {
+  'ncbae-lahore': 'gal-ncbae',
+  'jamia-shere-rabbani': 'gal-jamia',
+  'govt-high-school': 'gal-govt-school',
+  'mcmt-manawala': 'gal-mcmt',
+};
+
 export default function ExperiencePage() {
   return (
     <div className="bg-gradient-to-b from-indigo-50/70 via-sky-50/50 to-rose-50/60 pb-12 sm:pb-16">
@@ -163,7 +170,11 @@ export default function ExperiencePage() {
                   </div>
                   {exp.certificateImage && (
                     <Link
-                      href="/credentials"
+                      href={
+                        EXPERIENCE_DOC_IDS[exp.id]
+                          ? `/credentials?doc=${EXPERIENCE_DOC_IDS[exp.id]}#document-viewer`
+                          : '/credentials'
+                      }
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold shadow-xs transition-all ${theme.link}`}
                     >
                       <FileCheck2 className="w-3.5 h-3.5" />

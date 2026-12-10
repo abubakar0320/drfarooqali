@@ -47,7 +47,7 @@ export default function Footer() {
                 { label: 'Teaching & Leadership', href: '/experience' },
                 { label: 'Ph.D. & M.Phil. Research', href: '/research' },
                 { label: 'Published Articles (PDFs)', href: '/articles' },
-                { label: 'Verified Credentials Gallery', href: '/credentials' },
+                { label: 'All 22 Verified Documents', href: '/credentials' },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

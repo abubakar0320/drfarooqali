@@ -94,6 +94,35 @@ const FOUNDATION_CARD_THEMES = [
   },
 ];
 
+const EDUCATION_DOC_LINKS: Record<string, { label: string; docId: string }[]> = {
+  'phd-gcuf': [
+    { label: 'Ph.D. Degree', docId: 'gal-phd' },
+    { label: 'Ph.D. Transcript', docId: 'gal-phd-transcript' },
+  ],
+  'mphil-mul': [
+    { label: 'M.Phil. Degree', docId: 'gal-mphil' },
+    { label: 'M.Phil. Transcript', docId: 'gal-mphil-transcript' },
+  ],
+  'med-aiou': [{ label: 'M.Ed. Transcript', docId: 'gal-med-transcript' }],
+  'bed-aiou': [{ label: 'B.Ed. Result Card', docId: 'gal-bed-result' }],
+  'almia-hec': [
+    { label: 'HEC Equivalence', docId: 'gal-hec' },
+    { label: 'Almia Sanad', docId: 'gal-almia' },
+    { label: 'Tanzeem Result', docId: 'gal-almia-tanzim-result' },
+    { label: 'Bhera Result', docId: 'gal-almia-bhera-result' },
+  ],
+  'ba-pu': [
+    { label: 'B.A. Degree', docId: 'gal-ba' },
+    { label: 'B.A. Result Card', docId: 'gal-ba-result' },
+  ],
+  'fazil-arabic': [{ label: 'Fazil Arabic Scan', docId: 'gal-fazil-arabic' }],
+  'hifz-sanad': [{ label: 'Hifz Sanad Scan', docId: 'gal-hifz' }],
+  'intermediate-matric': [
+    { label: 'F.A. (12th) Result', docId: 'gal-12th-result' },
+    { label: 'Matric (10th) Result', docId: 'gal-10th-result' },
+  ],
+};
+
 export default function EducationPage() {
   const degreesWithCoursework = EDUCATION_TIMELINE.filter(
     (item) => item.coursework && item.coursework.length > 0
@@ -138,11 +167,11 @@ export default function EducationPage() {
             </div>
           </div>
           <Link
-            href="/credentials"
+            href="/credentials?doc=gal-hec#document-viewer"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-bold text-xs shrink-0 shadow-md transition-all"
           >
             <FileCheck2 className="w-4 h-4" />
-            <span>View Scans</span>
+            <span>Inspect HEC Scan</span>
           </Link>
         </div>
       </section>
@@ -231,15 +260,26 @@ export default function EducationPage() {
                 <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[11px] sm:text-xs text-slate-600 inline-flex items-center gap-1.5">
                     <GraduationCap className={`w-4 h-4 shrink-0 ${palette.courseIcon}`} />
-                    <span>Archived in Credentials Gallery</span>
+                    <span>Verified Scans Available in Credentials Archive</span>
                   </span>
-                  <Link
-                    href="/credentials"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-xs transition-all ${palette.link}`}
-                  >
-                    <Award className="w-3.5 h-3.5" />
-                    <span>Inspect Scan</span>
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(EDUCATION_DOC_LINKS[item.id] ?? [{ label: 'Inspect Scan', docId: '' }]).map(
+                      (docLink) => (
+                        <Link
+                          key={docLink.label}
+                          href={
+                            docLink.docId
+                              ? `/credentials?doc=${docLink.docId}#document-viewer`
+                              : '/credentials'
+                          }
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-xs transition-all ${palette.link}`}
+                        >
+                          <Award className="w-3.5 h-3.5" />
+                          <span>{docLink.label}</span>
+                        </Link>
+                      )
+                    )}
+                  </div>
                 </div>
               )}
             </article>
@@ -288,13 +328,24 @@ export default function EducationPage() {
                       {item.highlight}
                     </span>
                     {item.certificateImage && (
-                      <Link
-                        href="/credentials"
-                        className={`text-[10px] sm:text-xs font-bold inline-flex items-center gap-1 pt-1 ${cardTheme.link}`}
-                      >
-                        <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                        <span>Inspect Scan</span>
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+                        {(
+                          EDUCATION_DOC_LINKS[item.id] ?? [{ label: 'Inspect Scan', docId: '' }]
+                        ).map((docLink) => (
+                          <Link
+                            key={docLink.label}
+                            href={
+                              docLink.docId
+                                ? `/credentials?doc=${docLink.docId}#document-viewer`
+                                : '/credentials'
+                            }
+                            className={`text-[10px] sm:text-xs font-bold inline-flex items-center gap-1 ${cardTheme.link}`}
+                          >
+                            <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                            <span>{docLink.label}</span>
+                          </Link>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </article>
