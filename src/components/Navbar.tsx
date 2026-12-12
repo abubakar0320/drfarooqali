@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { GraduationCap, Menu, X, Phone, Mail } from 'lucide-react';
+import { GraduationCap, Lock, Menu, X, Phone, Mail } from 'lucide-react';
 import { PROFESSOR_PROFILE } from '@/data/profileData';
 
 const NAV_LINKS = [
@@ -139,7 +139,15 @@ export default function Navbar() {
                 href="/credentials"
                 className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold border border-violet-300/40 shadow-sm transition-all"
               >
-                All 22 Documents
+                All 40 Documents
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/75 hover:bg-slate-900 text-amber-300 text-xs font-bold border border-amber-300/40 shadow-sm transition-all"
+                title="Dr. Farooq Ali Private Document Vault"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Dr. Vault</span>
               </Link>
               <Link
                 href="/contact"
@@ -184,7 +192,15 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="px-3 py-2 rounded-lg text-xs font-bold text-center bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-sm"
                 >
-                  All 22 Documents
+                  All 40 Documents
+                </Link>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-center bg-slate-950/85 border border-amber-300/45 text-amber-300 shadow-sm"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Dr. Farooq Ali Private Vault</span>
                 </Link>
               </div>
 

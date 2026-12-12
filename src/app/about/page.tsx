@@ -225,8 +225,13 @@ export default function AboutPage() {
                 </h3>
                 <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2 sm:gap-3">
                   {CERTIFICATIONS.map((cert) => {
-                    const certDocId =
-                      cert.id === 'numl-english' ? 'gal-numl' : 'gal-computer';
+                    const certDocMap: Record<string, string> = {
+                      'numl-english': 'gal-numl',
+                      'chinese-language-pjcc': 'gal-chinese-lang',
+                      'nts-test': 'gal-nts-result',
+                      'computer-dcp': 'gal-computer',
+                    };
+                    const certDocId = certDocMap[cert.id] ?? 'gal-numl';
                     return (
                       <li
                         key={cert.id}
@@ -257,7 +262,7 @@ export default function AboutPage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm mt-4 transition-all"
                 >
                   <GraduationCap className="w-4 h-4" />
-                  <span>Inspect All 22 Verified Documents</span>
+                  <span>Inspect All 40 Verified Documents</span>
                 </Link>
               </div>
             </div>

@@ -95,27 +95,49 @@ const FOUNDATION_CARD_THEMES = [
 ];
 
 const EDUCATION_DOC_LINKS: Record<string, { label: string; docId: string }[]> = {
+  'mufti-takhassus': [
+    { label: 'Mufti Final Result', docId: 'gal-mufti-final' },
+    { label: 'Saal Awwal Result', docId: 'gal-mufti-year1' },
+  ],
+  'tajweed-qiraat-wafaq': [
+    { label: 'Tajweed & Qira’at Sanad', docId: 'gal-sanad-tajweed' },
+  ],
   'phd-gcuf': [
     { label: 'Ph.D. Degree', docId: 'gal-phd' },
     { label: 'Ph.D. Transcript', docId: 'gal-phd-transcript' },
+    { label: 'HEC Verification', docId: 'gal-verify-phd-gcuf' },
   ],
   'mphil-mul': [
     { label: 'M.Phil. Degree', docId: 'gal-mphil' },
     { label: 'M.Phil. Transcript', docId: 'gal-mphil-transcript' },
+    { label: 'MUL Verification', docId: 'gal-verify-mphil-mul' },
   ],
   'med-aiou': [{ label: 'M.Ed. Transcript', docId: 'gal-med-transcript' }],
   'bed-aiou': [{ label: 'B.Ed. Result Card', docId: 'gal-bed-result' }],
   'almia-hec': [
     { label: 'HEC Equivalence', docId: 'gal-hec' },
-    { label: 'Almia Sanad', docId: 'gal-almia' },
+    { label: 'Hadith Ijazah Sanad', docId: 'gal-hadith-ijazah' },
+    { label: 'Almia Sanad (Bhera)', docId: 'gal-almia-bhera-degree' },
+    { label: 'Almia Sanad (Tanzeem)', docId: 'gal-almia' },
+    { label: 'Faraghat Sanad (Lahore)', docId: 'gal-faraghat-sherakot' },
     { label: 'Tanzeem Result', docId: 'gal-almia-tanzim-result' },
     { label: 'Bhera Result', docId: 'gal-almia-bhera-result' },
+    { label: 'Tanzeem Verification', docId: 'gal-verify-almia-tanzim' },
+    { label: 'Bhera Verification', docId: 'gal-verify-almia-bhera' },
   ],
   'ba-pu': [
     { label: 'B.A. Degree', docId: 'gal-ba' },
     { label: 'B.A. Result Card', docId: 'gal-ba-result' },
+    { label: 'PU Verification', docId: 'gal-verify-ba-pu' },
   ],
-  'fazil-arabic': [{ label: 'Fazil Arabic Scan', docId: 'gal-fazil-arabic' }],
+  'fazil-arabic': [
+    { label: 'BISE Diploma Sanad', docId: 'gal-fazil-bise-sanad' },
+    { label: 'BISE Result Card', docId: 'gal-fazil-arabic' },
+    { label: 'Fazil Sanad (Bhera)', docId: 'gal-fazil-bhera' },
+    { label: 'Adeeb Sanad (Bhera)', docId: 'gal-adeeb-bhera' },
+    { label: 'Fazil Verification', docId: 'gal-verify-fazil-bhera' },
+    { label: 'Adeeb Verification', docId: 'gal-verify-adeeb-bhera' },
+  ],
   'hifz-sanad': [{ label: 'Hifz Sanad Scan', docId: 'gal-hifz' }],
   'intermediate-matric': [
     { label: 'F.A. (12th) Result', docId: 'gal-12th-result' },

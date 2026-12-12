@@ -147,6 +147,8 @@ const HOME_EXP_DOC_IDS: Record<string, string> = {
 };
 
 const HOME_EDU_DOC_IDS: Record<string, string> = {
+  'mufti-takhassus': 'gal-mufti-final',
+  'tajweed-qiraat-wafaq': 'gal-sanad-tajweed',
   'phd-gcuf': 'gal-phd',
   'mphil-mul': 'gal-mphil',
   'med-aiou': 'gal-med-transcript',
@@ -165,11 +167,17 @@ const HOME_DOC_CATEGORY_STYLES: Record<
     issuer: 'text-indigo-800',
     shortLabel: 'Degree / Transcript',
   },
-  'Islamic Sanads & Boards': {
+  'Islamic Sanads, Mufti & Boards': {
     badge: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white',
     border: 'border-emerald-200 hover:border-emerald-400 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/50',
     issuer: 'text-emerald-800',
-    shortLabel: 'Sanad / Board',
+    shortLabel: 'Sanad / Mufti / Board',
+  },
+  'Official Verifications': {
+    badge: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white',
+    border: 'border-purple-200 hover:border-purple-400 bg-gradient-to-br from-purple-50/70 via-white to-fuchsia-50/50',
+    issuer: 'text-purple-900',
+    shortLabel: 'Verification',
   },
   'Experience & Certifications': {
     badge: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white',
@@ -240,7 +248,7 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-violet-600/80 to-indigo-600/80 hover:from-violet-500 hover:to-indigo-500 text-white border border-violet-300/40 font-semibold text-xs sm:text-sm transition-all shadow-md"
                 >
                   <FileCheck2 className="w-4 h-4 text-amber-300 shrink-0" />
-                  <span>All 22 Documents</span>
+                  <span>All {CREDENTIAL_GALLERY.length} Documents</span>
                 </Link>
                 <Link
                   href="/contact"
@@ -655,7 +663,7 @@ export default function HomePage() {
           <div className="rounded-xl bg-sky-100/90 border border-sky-300 px-3.5 py-2.5 mb-5 flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-sky-950">
             <ShieldCheck className="w-4 h-4 text-sky-700 shrink-0" />
             <span>
-              8 University Degrees &amp; Transcripts • 8 Islamic Sanads &amp; Board Result Cards • 6 Institutional Experience &amp; Course Certificates — CNIC Protected
+              8 University Degrees &amp; Transcripts • 17 Islamic Sanads, Mufti &amp; Boards • 7 Official Verifications • 8 Experience &amp; Courses — Personal IDs Protected
             </span>
           </div>
 
@@ -741,7 +749,7 @@ export default function HomePage() {
                 href="/credentials"
                 className="px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:from-fuchsia-400 hover:to-purple-500 text-white border border-fuchsia-300/40 font-semibold text-xs sm:text-sm shadow-lg transition-all text-center"
               >
-                All 22 Documents
+                All {CREDENTIAL_GALLERY.length} Documents
               </Link>
             </div>
           </div>

@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
   },
+  outputFileTracingIncludes: {
+    "/api/vault/file/\\[id\\]": ["./private-vault/**/*", "./public/articles/**/*"],
+    "/api/vault/zip": ["./private-vault/**/*", "./public/articles/**/*"],
+    "/api/vault/**/*": ["./private-vault/**/*", "./public/articles/**/*"],
+  },
   async headers() {
     return [
       {

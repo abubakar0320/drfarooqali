@@ -54,7 +54,8 @@ export interface CredentialGalleryItem {
   year: string;
   category:
     | 'University Degrees & Transcripts'
-    | 'Islamic Sanads & Boards'
+    | 'Islamic Sanads, Mufti & Boards'
+    | 'Official Verifications'
     | 'Experience & Certifications';
   image: string;
   caption: string;
@@ -112,7 +113,7 @@ export const HERO_HIGHLIGHTS = [
   { label: 'Ph.D. CGPA (GCUF)', value: '3.28 / 4.00' },
   { label: 'M.Phil. CGPA (MUL)', value: '3.56 / 4.00' },
   { label: 'Teaching Service', value: '17+ Years' },
-  { label: 'Verified Documents', value: '22 Scans' },
+  { label: 'Verified Documents', value: '40 Scans' },
 ];
 
 export const AFFILIATIONS = [
@@ -139,6 +140,36 @@ export const AFFILIATIONS = [
 ];
 
 export const EDUCATION_TIMELINE: EducationItem[] = [
+  {
+    id: 'mufti-takhassus',
+    degree: 'Shahadat-ul-Takhassus fil Fiqh wal Ifta (Mufti Course — 2 Years)',
+    institution: 'Wafaq-ul-Madaris al-Islamia al-Rizvia Pakistan (Jamia Sher-e-Rabbani)',
+    location: 'Manawala, District Sheikhupura, Pakistan',
+    period: '2024 – 2025 (1445–1446 AH)',
+    resultDate: 'Final Result Issued: February 24, 2025 (Reg. 2407717555)',
+    score: '1013 / 1200 (84.4% — Mumtaz ma’a al-Sharaf)',
+    highlight: 'Year 1: 518/600 • Final Year: 495/600 • Distinction with Honor',
+    category: 'Islamic Sanad',
+    certificateImage: '/images/cert-mufti-final-result.webp',
+    coursework: [
+      { title: 'Ahkam-ul-Quran & Ahkam-ul-Hadith', detail: '65 / 100 & 80 / 100' },
+      { title: 'Fiqh al-Wasaya wal Mirath & Usul al-Fiqh', detail: '90 / 100 in both' },
+      { title: 'Jadeed Fiqhi Masail & Research Thesis', detail: '90 / 100 & 80 / 100' },
+      { title: 'Usul al-Ifta, Qawaid Fiqhiyyah & Muqaran Fiqh', detail: 'Year 1 Total: 518 / 600' },
+    ],
+  },
+  {
+    id: 'tajweed-qiraat-wafaq',
+    degree: 'Shahadat-ul-Tajweed wal-Qira’at (Riwayat Imam Hafs)',
+    institution: 'Wafaq-ul-Madaris al-Islamia al-Rizvia Pakistan (Jamia Sher-e-Rabbani)',
+    location: 'Manawala, District Sheikhupura, Pakistan',
+    period: '2026 / 1448 AH (Issued Oct 15, 2026)',
+    resultDate: 'Serial No. 10566 • Reg. 260520608',
+    score: '413 / 500 (Mumtaz ma’a al-Sharaf)',
+    highlight: 'Distinction with Honor in Qira’at of Imam Asim al-Kufi (Hafs)',
+    category: 'Islamic Sanad',
+    certificateImage: '/images/cert-sanad-tajweed-qiraat.webp',
+  },
   {
     id: 'phd-gcuf',
     degree: 'Doctor of Philosophy (Ph.D.) in Islamic Studies',
@@ -447,6 +478,24 @@ export const CERTIFICATIONS: CertificationItem[] = [
     image: '/images/cert-numl-english.webp',
   },
   {
+    id: 'chinese-language-pjcc',
+    title: 'Chinese Language Course (Student Card)',
+    issuer: 'Punjab Jiangsu Cultural Center (Govt. of the Punjab), Lahore',
+    period: 'Valid up to February 2016',
+    summary:
+      'Enrolled in Mandarin Chinese language studies at Punjab Jiangsu Cultural Center, Qaddafi Stadium, Lahore.',
+    image: '/images/cert-chinese-language.webp',
+  },
+  {
+    id: 'nts-test',
+    title: 'National Testing Service (NTS) Assessment',
+    issuer: 'National Testing Service (NTS), Pakistan',
+    period: 'Roll No. 2003',
+    summary:
+      'Qualified National Testing Service standardized academic assessment (Score: 68).',
+    image: '/images/cert-nts-result.webp',
+  },
+  {
     id: 'computer-dcp',
     title: 'Computer Diploma (D.C.P.) — Certificate of Honour',
     issuer: 'Al-Karam Computer Lab, Dar-ul-Uloom Muhammadia Ghousia, Bhera',
@@ -537,23 +586,73 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
       'First Division (487 / 800) • Arabic 167/200, Islamic Studies 121/200, Persian 85/100',
   },
 
-  // --- 2. ISLAMIC SANADS & BOARDS (8) ---
+  // --- 2. ISLAMIC SANADS, MUFTI & BOARDS (17) ---
+  {
+    id: 'gal-mufti-final',
+    title: 'Shahadat-ul-Takhassus fil Fiqh wal Ifta (Mufti Course — Final)',
+    issuer: 'Wafaq-ul-Madaris al-Islamia al-Rizvia Pakistan',
+    year: 'Issued Feb 24, 2025 (1446 AH)',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-mufti-final-result.webp',
+    caption:
+      'Reg. 2407717555 • 1013 / 1200 (Mumtaz ma’a al-Sharaf / Distinction with Honor) • CNIC protected',
+  },
+  {
+    id: 'gal-mufti-year1',
+    title: 'Shahadat-ul-Takhassus fil Fiqh wal Ifta (Mufti Course — Year 1)',
+    issuer: 'Wafaq-ul-Madaris al-Islamia al-Rizvia Pakistan',
+    year: 'Issued Jul 04, 2024 (1445 AH)',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-mufti-year1-result.webp',
+    caption:
+      'Saal Awwal • 518 / 600 (Tarikh Usul-e-Fiqh 98/100, Usul al-Tahqiq 90/100) • CNIC protected',
+  },
+  {
+    id: 'gal-sanad-tajweed',
+    title: 'Shahadat-ul-Tajweed wal-Qira’at (Sanad)',
+    issuer: 'Wafaq-ul-Madaris al-Islamia al-Rizvia Pakistan',
+    year: 'Issued Oct 15, 2026 (1448 AH)',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-sanad-tajweed-qiraat.webp',
+    caption:
+      'Serial 10566 • 413 / 500 (Mumtaz ma’a al-Sharaf) • Qira’at of Imam Asim al-Kufi (Riwayat Hafs)',
+  },
   {
     id: 'gal-hec',
     title: 'HEC M.A. Equivalence Certificate',
     issuer: 'Higher Education Commission (HEC), Islamabad',
     year: 'August 18, 2010',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-hec-equivalence.webp',
     caption:
       'Ref: 8-16/HEC/A&A/2010/5485 • Shahadat-ul-Almia recognized as equivalent to M.A. Arabic & Islamic Studies',
   },
   {
+    id: 'gal-hadith-ijazah',
+    title: 'Shahadat-ul-Ijazah li-Riwayat al-Hadith al-Sharif (Sanad-e-Hadith)',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif (Sargodha)',
+    year: 'Issued Jul 07, 2009',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-sanad-hadith-ijazah.webp',
+    caption:
+      'Formal Hadith Transmission Authorization Chain via Justice Pir Muhammad Karam Shah al-Azhari & al-Azhar/Haramayn scholars',
+  },
+  {
+    id: 'gal-almia-bhera-degree',
+    title: 'Al-Shahadat-ul-Almiyya Degree / Sanad (Bhera Sharif)',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif (Sargodha)',
+    year: 'April 2009 (Issued Jul 07, 2009)',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-almia-bhera-degree.webp',
+    caption:
+      'Serial No. 1672 • First Division (423 / 700) • Signed by Raees Pir Muhammad Amin-ul-Hasanat Shah',
+  },
+  {
     id: 'gal-almia',
-    title: 'Shahadat-ul-Almia Degree (Sanad)',
+    title: 'Shahadat-ul-Almia Degree (Sanad — Tanzeem-ul-Madaris)',
     issuer: 'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan',
     year: '2006 / 1427 AH',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-almia-degree.webp',
     caption:
       'Grade Al-Mumtaz (Distinction) • Dar-ul-Uloom Jamia Hanfia Ghousia, Lahore',
@@ -563,7 +662,7 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
     title: 'Shahadat-ul-Almia Result Card (Tanzeem-ul-Madaris)',
     issuer: 'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan, Lahore',
     year: 'Issued Nov 30, 2006',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-almia-tanzim-result.webp',
     caption:
       '452 / 700 (Grade Al-Mumtaz) • Sihah Sittah, Muwatta Imam Malik & Maqala',
@@ -573,27 +672,64 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
     title: 'Shahadat-ul-Almia Result Card (Bhera Sharif)',
     issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif (Sargodha)',
     year: 'Issued Jun 22, 2009',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-almia-bhera-result.webp',
     caption:
       '423 / 700 (First Division) • Bukhari, Muslim, Tirmidhi, Usul al-Hadith/Fiqh & Maqala 70/100',
+  },
+  {
+    id: 'gal-faraghat-sherakot',
+    title: 'Shahadat-ul-Faragh (Sanad-e-Faraghat — Dars-e-Nizami)',
+    issuer: 'Al-Jamia al-Hanfia al-Ghousia, Shera Kot, Lahore',
+    year: 'Reg. R.P. 1054',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-sanad-faraghat-sherakot.webp',
+    caption:
+      'Official Dars-e-Nizami Graduation Sanad authorizing teaching of Islamic sciences, preaching, and scholarly guidance',
+  },
+  {
+    id: 'gal-fazil-bhera',
+    title: 'Al-Ijazat-ul-Aaliya (Sanad Fazil Arabic — Bhera Sharif)',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif (Sargodha)',
+    year: 'September 2005 (Rajab 1426 AH)',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-sanad-fazil-bhera.webp',
+    caption: 'Reg. 000552 • Roll 1312 • 424 / 700 (Grade Jayyid)',
+  },
+  {
+    id: 'gal-adeeb-bhera',
+    title: 'Al-Shahadat-ul-Thanawiyya al-Khassa (Sanad Adeeb Arabi)',
+    issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif (Sargodha)',
+    year: 'July 2003 (Exam 2002 / 1423 AH)',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-sanad-adeeb-bhera.webp',
+    caption: 'Reg. 000302 • Roll 523 • 442 / 700 in Classical Arabic & Islamic Sciences',
   },
   {
     id: 'gal-hifz',
     title: 'Sanad Hifz-ul-Quran & Tajweed-o-Qira’at',
     issuer: 'Dar-ul-Uloom Muhammadia Ghousia, Data Nagar, Lahore',
     year: '2003–2005 (Issued Dec 30, 2008)',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-hifz-sanad.webp',
     caption:
       'Sanad-e-Fazilat for complete memorization & applied Qira’at of the Holy Quran',
   },
   {
+    id: 'gal-fazil-bise-sanad',
+    title: 'Fazil Arabic Official Diploma / Sanad (BISE Lahore)',
+    issuer: 'Board of Intermediate & Secondary Education (BISE), Lahore',
+    year: 'Issued Aug 28, 2006',
+    category: 'Islamic Sanads, Mufti & Boards',
+    image: '/images/cert-sanad-fazil-bise.webp',
+    caption: 'Roll No. 150901 • Official BISE Lahore Fazil Arabic Diploma Sanad (Annual 2006)',
+  },
+  {
     id: 'gal-fazil-arabic',
-    title: 'Fazil Arabic (Languages Examination) Certificate',
+    title: 'Fazil Arabic (Languages Examination) Result Card',
     issuer: 'Board of Intermediate & Secondary Education (BISE), Lahore',
     year: 'Annual Examination 2006',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-fazil-arabic.webp',
     caption:
       'Roll No. 150901 • 314 / 600 across six specialized Classical Arabic papers',
@@ -603,7 +739,7 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
     title: 'Intermediate (F.A. Humanities) Result Card',
     issuer: 'Board of Intermediate & Secondary Education (BISE), Lahore',
     year: 'August 20, 2005',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-12th-result.webp',
     caption:
       '668 / 1100 (Grade B) • High distinctions in Arabic (154/200) & Islamic Studies (133/200)',
@@ -613,13 +749,85 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
     title: 'Matriculation (Secondary School Science) Result Card',
     issuer: 'BISE Lahore • Govt. High School Manawala (Sheikhupura)',
     year: 'June 28, 1999',
-    category: 'Islamic Sanads & Boards',
+    category: 'Islamic Sanads, Mufti & Boards',
     image: '/images/cert-10th-result.webp',
     caption:
       'Annual Examination 1999 (Science Group, Regular) • 464 / 850 (Mathematics 78/100)',
   },
 
-  // --- 3. EXPERIENCE & CERTIFICATIONS (6) ---
+  // --- 3. OFFICIAL VERIFICATIONS (7) ---
+  {
+    id: 'gal-verify-phd-gcuf',
+    title: 'Ph.D. Islamic Studies Official HEC Verification Letter',
+    issuer: 'Controller of Examinations, GC University Faisalabad (GCUF)',
+    year: 'Dated Sep 16, 2021',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-phd-gcuf.webp',
+    caption:
+      'Ref: GCUF/CE/DC/21/3711 • Official authentication to Director General (A&A), HEC Islamabad (CGPA 3.28/4.00)',
+  },
+  {
+    id: 'gal-verify-mphil-mul',
+    title: 'M.Phil. Islamic Studies Official Verification Letter',
+    issuer: 'Controller of Examinations, Minhaj University Lahore (MUL)',
+    year: 'Dated May 20, 2014',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-mphil-mul.webp',
+    caption:
+      'Ref: MUL/CE/1755/05/2014 • Official verification of M.Phil. Islamic Studies & Transcript No. 03608',
+  },
+  {
+    id: 'gal-verify-ba-pu',
+    title: 'Bachelor of Arts (B.A.) Official Qualification Verification',
+    issuer: 'Controller of Examinations, University of the Punjab, Lahore',
+    year: 'Dated Mar 02 / 18, 2010',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-ba-pu.webp',
+    caption:
+      'Ref: 3233-V • Reg. 2007-z-4820 • Officially verified First Division (487 / 800)',
+  },
+  {
+    id: 'gal-verify-almia-tanzim',
+    title: 'Verification of Shahadat-ul-Almia Degree (Tasdeeq Nama)',
+    issuer: 'Tanzeem-ul-Madaris (Ahl-e-Sunnat) Pakistan, Lahore',
+    year: 'Dated Apr 06, 2010',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-almia-tanzim.webp',
+    caption:
+      'Ref: T-1352/10 • Official verification of Almia Annual 2006 / 1427 AH (452/700, Grade Mumtaz)',
+  },
+  {
+    id: 'gal-verify-almia-bhera',
+    title: 'Al-Shahadat-ul-Almiyya Official Degree Verification (Bhera)',
+    issuer: 'Degree Section, Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif',
+    year: 'Degree No. 1672',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-almia-bhera.webp',
+    caption:
+      'Official Degree Section verification confirming Al-Shahadat-ul-Almiyya Degree No. 1672',
+  },
+  {
+    id: 'gal-verify-fazil-bhera',
+    title: 'Al-Shahadat-ul-Aaliya (Fazil) Official Verification (Bhera)',
+    issuer: 'Degree Section, Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif',
+    year: 'Degree No. 000552',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-fazil-bhera.webp',
+    caption:
+      'Official Degree Section verification confirming Al-Shahadat-ul-Aaliya Degree No. 000552',
+  },
+  {
+    id: 'gal-verify-adeeb-bhera',
+    title: 'Al-Shahadat-ul-Thanawiyya al-Khassa Verification (Bhera)',
+    issuer: 'Degree Section, Dar-ul-Uloom Muhammadia Ghousia, Bhera Sharif',
+    year: 'Degree No. 00302',
+    category: 'Official Verifications',
+    image: '/images/cert-verify-adeeb-bhera.webp',
+    caption:
+      'Official Degree Section verification confirming Thanawiyya al-Khassa (Adeeb Arabi) Degree No. 00302',
+  },
+
+  // --- 4. EXPERIENCE & CERTIFICATIONS (8) ---
   {
     id: 'gal-ncbae',
     title: 'Assistant Professor Experience Certificate (NCBA&E)',
@@ -658,6 +866,25 @@ export const CREDENTIAL_GALLERY: CredentialGalleryItem[] = [
     category: 'Experience & Certifications',
     image: '/images/cert-mcmt-experience.webp',
     caption: 'Official experience certificate as Lecturer at MCMT Manawala',
+  },
+  {
+    id: 'gal-chinese-lang',
+    title: 'Chinese Language Course Student Card (PJCC Lahore)',
+    issuer: 'Punjab Jiangsu Cultural Center (Govt. of the Punjab), Lahore',
+    year: 'Valid up to Feb 2016',
+    category: 'Experience & Certifications',
+    image: '/images/cert-chinese-language.webp',
+    caption:
+      'Government of the Punjab • Student Chinese Language Card, Qaddafi Stadium Lahore (CNIC protected)',
+  },
+  {
+    id: 'gal-nts-result',
+    title: 'National Testing Service (NTS) Result Slip',
+    issuer: 'National Testing Service (NTS), Pakistan',
+    year: 'Roll No. 2003',
+    category: 'Experience & Certifications',
+    image: '/images/cert-nts-result.webp',
+    caption: 'Official NTS standardized testing result verification slip (Score: 68)',
   },
   {
     id: 'gal-numl',

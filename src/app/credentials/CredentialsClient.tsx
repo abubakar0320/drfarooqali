@@ -23,13 +23,15 @@ import {
 type CategoryFilter =
   | 'All'
   | 'University Degrees & Transcripts'
-  | 'Islamic Sanads & Boards'
+  | 'Islamic Sanads, Mufti & Boards'
+  | 'Official Verifications'
   | 'Experience & Certifications';
 
 const CATEGORIES: CategoryFilter[] = [
   'All',
   'University Degrees & Transcripts',
-  'Islamic Sanads & Boards',
+  'Islamic Sanads, Mufti & Boards',
+  'Official Verifications',
   'Experience & Certifications',
 ];
 
@@ -72,7 +74,7 @@ const CATEGORY_STYLES: Record<
     issuer: 'text-indigo-900',
     action: 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white',
   },
-  'Islamic Sanads & Boards': {
+  'Islamic Sanads, Mufti & Boards': {
     activeTab:
       'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md',
     inactiveTab:
@@ -84,6 +86,19 @@ const CATEGORY_STYLES: Record<
     titleHover: 'group-hover:text-emerald-800',
     issuer: 'text-emerald-900',
     action: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white',
+  },
+  'Official Verifications': {
+    activeTab:
+      'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-md',
+    inactiveTab:
+      'bg-purple-50/80 border-2 border-purple-200 text-purple-800 hover:border-purple-400 hover:bg-purple-100/80',
+    card: 'bg-gradient-to-br from-purple-50/90 via-white to-fuchsia-50/70 border-2 border-purple-200 hover:border-purple-400',
+    badge:
+      'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white border-transparent',
+    year: 'text-purple-700',
+    titleHover: 'group-hover:text-purple-800',
+    issuer: 'text-purple-900',
+    action: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white',
   },
   'Experience & Certifications': {
     activeTab:
@@ -236,10 +251,13 @@ export default function CredentialsClient() {
                 8 Degrees &amp; Transcripts
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-emerald-400/20 border border-emerald-300/40 text-emerald-100">
-                8 Sanads &amp; Boards
+                17 Sanads, Mufti &amp; Boards
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-purple-400/20 border border-purple-300/40 text-purple-100">
+                7 Official Verifications
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-100">
-                6 Service &amp; Courses
+                8 Service &amp; Courses
               </span>
             </div>
           </div>
@@ -402,12 +420,13 @@ export default function CredentialsClient() {
         <div className="rounded-2xl bg-gradient-to-r from-sky-100 via-cyan-100/80 to-blue-100 border-2 border-sky-300 p-3 sm:px-4 sm:py-3.5 flex items-start gap-2.5 text-[11px] sm:text-sm text-sky-950 leading-relaxed shadow-sm">
           <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-sky-700 shrink-0 mt-0.5" />
           <p>
-            <strong>Privacy Protection:</strong> Personal National Identity Card
-            (CNIC) scans are excluded from public display, and CNIC numbers
-            printed on institutional service letters are masked for data
-            privacy. All <strong>{CREDENTIAL_GALLERY.length}</strong> verified
-            academic degrees, transcripts, board result cards, Islamic sanads,
-            and service certificates are displayed openly below.
+            <strong>Privacy Protection:</strong> Personal identity &amp; family
+            documents (CNIC, Domiciles, Nikah Nama) are kept strictly private
+            inside Dr. Farooq Ali&apos;s protected vault, and CNIC numbers
+            printed on certificates are masked. All{' '}
+            <strong>{CREDENTIAL_GALLERY.length}</strong> verified academic
+            degrees, transcripts, Mufti &amp; Islamic sanads, official
+            verifications, and service certificates are displayed openly below.
           </p>
         </div>
       </section>
