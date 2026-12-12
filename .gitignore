@@ -22,3 +22,6 @@ CNIC*
 /*.jpeg
 /*.jpg
 /*.pdf
+
+# AES-256-GCM encrypted vault blobs (ciphertext only; safe to deploy via Git/Vercel)
+!private-vault/*.enc
