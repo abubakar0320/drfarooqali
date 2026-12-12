@@ -1151,6 +1151,31 @@ export const VAULT_DOCUMENTS: VaultDocument[] = [
     ]
   },
   {
+    "id": "article-shah-waliullah-noor-islam",
+    "title": "Published Article PDF: Shah Waliullah ki Hayat-e-Mubaraka (Mahana Noor-e-Islam)",
+    "issuer": "Mahana Noor-e-Islam • Dr. Farooq Ali Rabbani",
+    "year": "Archival Publication",
+    "category": "Research PDFs & Portrait",
+    "downloadName": "Dr-Farooq-Ali-Rabbani-Shah-Waliullah-Hayat-Mubaraka-Noor-e-Islam.pdf",
+    "mimeType": "application/pdf",
+    "ext": "PDF",
+    "sizeBytes": 212956,
+    "sizeLabel": "208 KB",
+    "sourceKind": "article-pdf",
+    "storagePath": "public/articles/shah-waliullah-hayat-mubaraka-mahana-noor-e-islam.pdf",
+    "privateOnly": false,
+    "unredactedOriginal": false,
+    "tags": [
+      "article",
+      "pdf",
+      "noor-e-islam",
+      "shah waliullah",
+      "quran",
+      "urdu",
+      "research"
+    ]
+  },
+  {
     "id": "official-portrait",
     "title": "Dr. Farooq Ali — Official High-Res Portrait Photo",
     "issuer": "Official Academic Profile Photograph",

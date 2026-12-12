@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -31,7 +31,7 @@ import {
   type PublishedArticle,
 } from '@/data/profileData';
 
-type JournalFilter = 'All' | 'CJSSR' | 'JIBAS';
+type JournalFilter = 'All' | 'CJSSR' | 'JIBAS' | 'Noor-e-Islam';
 
 const ARTICLE_THEMES = [
   {
@@ -86,6 +86,19 @@ const ARTICLE_THEMES = [
     button:
       'bg-gradient-to-r from-rose-600 to-fuchsia-600 hover:from-rose-500 hover:to-fuchsia-500 text-white',
   },
+  {
+    topBar: 'bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500',
+    activeTab:
+      'bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-700 text-white border-sky-300 shadow-lg ring-2 ring-sky-400/50',
+    inactiveTab:
+      'bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 text-slate-800 border-sky-200 hover:border-sky-400 hover:shadow-md',
+    card: 'bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border-2 border-sky-200 hover:border-sky-400',
+    badge: 'bg-gradient-to-r from-sky-600 to-cyan-600 text-white',
+    pill: 'bg-sky-100/90 text-sky-900 border-sky-200',
+    accentText: 'text-sky-800',
+    button:
+      'bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white',
+  },
 ];
 
 function getArticleIndexBySlug(slug: string | null): number {
@@ -94,14 +107,25 @@ function getArticleIndexBySlug(slug: string | null): number {
   return idx >= 0 ? idx : 0;
 }
 
-export default function ArticlesClient() {
+function ArticleQuerySync({
+  onSelectSlug,
+}: {
+  onSelectSlug: (slug: string) => void;
+}) {
   const searchParams = useSearchParams();
   const urlSlug = searchParams.get('article');
 
-  const [lastUrlSlug, setLastUrlSlug] = useState<string | null>(urlSlug);
-  const [activeIndex, setActiveIndex] = useState<number>(() =>
-    getArticleIndexBySlug(urlSlug)
-  );
+  useEffect(() => {
+    if (urlSlug) {
+      onSelectSlug(urlSlug);
+    }
+  }, [urlSlug, onSelectSlug]);
+
+  return null;
+}
+
+export default function ArticlesClient() {
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const [loadedPdfPath, setLoadedPdfPath] = useState<string | null>(null);
   const [showDetails, setShowDetails] = useState<boolean>(false);
   const [expandedHeight, setExpandedHeight] = useState<boolean>(false);
@@ -111,12 +135,9 @@ export default function ArticlesClient() {
 
   const readerRef = useRef<HTMLElement | null>(null);
 
-  if (urlSlug !== lastUrlSlug) {
-    setLastUrlSlug(urlSlug);
-    if (urlSlug) {
-      setActiveIndex(getArticleIndexBySlug(urlSlug));
-    }
-  }
+  const handleSelectSlug = useCallback((slug: string) => {
+    setActiveIndex(getArticleIndexBySlug(slug));
+  }, []);
 
   const activeArticle: PublishedArticle =
     PUBLISHED_ARTICLES[activeIndex] ?? PUBLISHED_ARTICLES[0];
@@ -181,6 +202,9 @@ export default function ArticlesClient() {
 
   return (
     <div className="bg-gradient-to-b from-emerald-50/70 via-white to-indigo-50/60 pb-12 sm:pb-16">
+      <Suspense fallback={null}>
+        <ArticleQuerySync onSelectSlug={handleSelectSlug} />
+      </Suspense>
       {/* Compact Royal Hero Banner so PDF Reader opens right at the top */}
       <section className="bg-gradient-to-br from-emerald-950 via-teal-900 to-indigo-950 text-white py-6 sm:py-9 border-b-4 border-amber-400">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -212,7 +236,7 @@ export default function ArticlesClient() {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400/25 to-emerald-400/20 border border-amber-300/45 text-amber-200 text-[11px] sm:text-xs font-bold mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span>
-                  4 Peer-Reviewed Journal Articles • Read Full PDF Online Below
+                  {PUBLISHED_ARTICLES.length} Published Research Articles • Read Full PDF Online Below
                 </span>
               </span>
               <h1 className="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight">
@@ -220,12 +244,13 @@ export default function ArticlesClient() {
               </h1>
               <p className="text-xs sm:text-sm text-teal-100/95 mt-1.5 leading-relaxed">
                 Select any research paper below to read the complete original
-                journal PDF directly on this page — published in{' '}
-                <strong className="text-amber-200">CJSSR (2025)</strong> and{' '}
+                publication directly on this page — published in{' '}
+                <strong className="text-amber-200">CJSSR (2025)</strong>,{' '}
                 <strong className="text-amber-200">
                   HEC Y-Category JIBAS (2022)
                 </strong>
-                .
+                , and{' '}
+                <strong className="text-amber-200">Mahana Noor-e-Islam</strong>.
               </p>
             </div>
 
@@ -236,8 +261,8 @@ export default function ArticlesClient() {
               <span className="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/35 text-amber-200">
                 2 Papers • JIBAS 2022 (HEC Y)
               </span>
-              <span className="px-3 py-1.5 rounded-xl bg-cyan-400/15 border border-cyan-300/35 text-cyan-200">
-                84 Total Pages
+              <span className="px-3 py-1.5 rounded-xl bg-sky-400/15 border border-sky-300/35 text-sky-200">
+                1 Article • Noor-e-Islam
               </span>
             </div>
           </div>
@@ -250,8 +275,8 @@ export default function ArticlesClient() {
         ref={readerRef}
         className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-5 sm:mt-7 scroll-mt-24"
       >
-        {/* 4-Article Quick Switcher Bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-4">
+        {/* 5-Article Quick Switcher Bar */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 mb-4">
           {PUBLISHED_ARTICLES.map((article, idx) => {
             const theme = ARTICLE_THEMES[idx % ARTICLE_THEMES.length];
             const isActive = idx === activeIndex;
@@ -663,6 +688,14 @@ export default function ArticlesClient() {
                   label: `JIBAS 2022 • HEC Y (${
                     PUBLISHED_ARTICLES.filter((a) => a.journalShort === 'JIBAS')
                       .length
+                  })`,
+                },
+                {
+                  key: 'Noor-e-Islam',
+                  label: `Noor-e-Islam (${
+                    PUBLISHED_ARTICLES.filter(
+                      (a) => a.journalShort === 'Noor-e-Islam'
+                    ).length
                   })`,
                 },
               ] as const

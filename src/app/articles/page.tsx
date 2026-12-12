@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import React, { Suspense } from 'react';
 import { PROFESSOR_PROFILE, PUBLISHED_ARTICLES } from '@/data/profileData';
 import ArticlesClient from './ArticlesClient';
 
 export const metadata: Metadata = {
   title: 'Published Research Articles & PDF Reader',
   description:
-    'Read full-text peer-reviewed research articles by Dr. Farooq Ali published in CJSSR (2025) and HEC Y-Category JIBAS (2022), covering Artificial Intelligence in Islamic Studies, Islamic & Chinese Governance, Dignity of Labor, and Student & Women Protection in Seerah.',
+    'Read full-text published research articles by Dr. Farooq Ali in CJSSR (2025), HEC Y-Category JIBAS (2022), and Mahana Noor-e-Islam — covering AI in Islamic Studies, Islamic & Chinese Governance, Dignity of Labor, Student & Women Protection in Seerah, and Shah Waliullah Dehlawi.',
   keywords: [
     'Dr. Farooq Ali Articles',
     'Dr. Farooq Ali Research Papers PDF',
@@ -15,25 +14,9 @@ export const metadata: Metadata = {
     'Islamic and Chinese Civilization Governance',
     'Women Protection Seerah-e-Tayyabah',
     'Importance of Hard Work and Labor Seerah',
+    'Shah Waliullah Hayat Mubaraka Mahana Noor-e-Islam',
   ],
 };
-
-function ArticlesReaderFallback() {
-  return (
-    <div className="min-h-[75vh] bg-gradient-to-b from-emerald-50/70 via-white to-indigo-50/60 pb-16">
-      <div className="bg-gradient-to-br from-emerald-950 via-teal-900 to-indigo-950 text-white py-10 border-b-4 border-amber-400">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="h-4 w-40 rounded bg-white/15 mb-3" />
-          <div className="h-9 w-80 max-w-full rounded bg-white/20 mb-2" />
-          <div className="h-4 w-96 max-w-full rounded bg-white/15" />
-        </div>
-      </div>
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-6">
-        <div className="h-[72vh] rounded-3xl bg-slate-100 border-2 border-teal-200 animate-pulse" />
-      </div>
-    </div>
-  );
-}
 
 export default function ArticlesPage() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://drfarooqali.com';
@@ -79,9 +62,7 @@ export default function ArticlesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(scholarlyListJsonLd) }}
       />
-      <Suspense fallback={<ArticlesReaderFallback />}>
-        <ArticlesClient />
-      </Suspense>
+      <ArticlesClient />
     </>
   );
 }

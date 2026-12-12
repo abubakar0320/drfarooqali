@@ -185,7 +185,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="px-3 py-2 rounded-lg text-xs font-bold text-center bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-sm"
                 >
-                  Read Articles (4 PDFs)
+                  Read Articles (5 PDFs)
                 </Link>
                 <Link
                   href="/credentials"

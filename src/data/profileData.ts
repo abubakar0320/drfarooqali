@@ -69,11 +69,11 @@ export interface PublishedArticle {
   urduTitle: string;
   authors: { name: string; affiliation: string; isPrimaryProfile?: boolean }[];
   journal: string;
-  journalShort: 'CJSSR' | 'JIBAS';
+  journalShort: 'CJSSR' | 'JIBAS' | 'Noor-e-Islam';
   recognition: string;
   volumeIssue: string;
   publishedDate: string;
-  year: '2025' | '2022';
+  year: '2025' | '2022' | 'Featured';
   pages: string;
   pageCount: number;
   issn?: string;
@@ -1102,5 +1102,47 @@ export const PUBLISHED_ARTICLES: PublishedArticle[] = [
     externalUrl: 'http://www.jibas.org/index.php/jibas/article/view/89',
     citationApa:
       'Abbas, G., Raza, T., & Ali, F. (2022). Rights of student specially women protection in the perspective of Seerah-e-Tayyabah. International Journal of Islamic Business, Administration and Social Sciences (JIBAS), 2(3), 77–94.',
+  },
+  {
+    id: 'art-noor-e-islam-shah-waliullah',
+    slug: 'shah-waliullah-hayat-mubaraka-mahana-noor-e-islam',
+    shortLabel: 'Shah Waliullah & Qur’an',
+    title:
+      'A Study of the Blessed Life and Qur’anic Translation Contributions of Shah Waliullah Dehlawi (RA)',
+    urduTitle: 'شاہ ولی اللہ کی حیاتِ مبارکہ کا مطالعہ',
+    authors: [
+      {
+        name: 'Dr. Farooq Ali Rabbani',
+        affiliation:
+          'Assistant Professor of Islamic Studies (NCBA&E) & Principal, Jamia Sher-e-Rabbani',
+        isPrimaryProfile: true,
+      },
+    ],
+    journal: 'Mahana Noor-e-Islam (Monthly Islamic Research Magazine)',
+    journalShort: 'Noor-e-Islam',
+    recognition: 'Published Urdu Islamic Research Magazine • Archival Scan',
+    volumeIssue: 'Monthly Noor-e-Islam (Archival Publication)',
+    publishedDate: 'Archival Issue',
+    year: 'Featured',
+    pages: 'Archival Excerpt (p. 1)',
+    pageCount: 1,
+    language: 'Urdu',
+    category: 'Qur’anic Studies & Subcontinent Scholarship',
+    abstract:
+      'An analytical Urdu study authored by Dr. Farooq Ali Rabbani examining the seminal legacy of Hazrat Shah Waliullah Dehlawi (RA) and his scholarly household in translating and reviving direct understanding of the Holy Qur’an across the Indo-Pak subcontinent. Addressing the socio-political and religious decline of his era—when Qur’anic recitation had drifted toward ritual disconnected from practical guidance—the article highlights how Shah Waliullah pioneered the first complete translation of the Holy Qur’an from Arabic into Persian, the literary and administrative language of the region, enabling Muslims to reconnect with authentic Qur’anic teachings.',
+    keywords: [
+      'Shah Waliullah Dehlawi',
+      'Qur’anic Translation',
+      'Fehm-ul-Quran',
+      'Indo-Pak Islamic Scholarship',
+      'Persian Translation of Qur’an',
+      'Mahana Noor-e-Islam',
+    ],
+    pdfPath: '/articles/shah-waliullah-hayat-mubaraka-mahana-noor-e-islam.pdf',
+    downloadFileName:
+      'Dr-Farooq-Ali-Rabbani-Shah-Waliullah-Hayat-Mubaraka-Noor-e-Islam.pdf',
+    fileSizeLabel: '208 KB',
+    citationApa:
+      'Rabbani, F. A. Shah Waliullah ki Hayat-e-Mubaraka ka Mutalia [A study of the blessed life and Qur’anic contributions of Shah Waliullah Dehlawi]. Mahana Noor-e-Islam.',
   },
 ];
