@@ -1,32 +1,34 @@
-# Dr. Farooq Ali — Academic Portfolio Website
+# Dr. Farooq Ali — Academic Portfolio
 
-Official English academic portfolio for **Dr. Farooq Ali (Dr. Peer Abu Ahmad Farooq Ali Rabbani)**, Assistant Professor of Islamic Studies (NCBA&E DHA Campus, Lahore) and Principal (Jamia Sher-e-Rabbani, Manawala).
+Academic portfolio website for **Dr. Farooq Ali**, presenting biography, education and Ph.D. research.
+
+**Live:** https://drfarooqali.vercel.app/
 
 ## Tech Stack
-- **Framework:** Next.js 16 (App Router) & React 19
-- **Styling:** Tailwind CSS v4 (Emerald, Teal & Royal Gold palette)
-- **Language:** TypeScript
-- **Icons:** Lucide React
 
-## Pages
-- `/` — Executive Overview & Doctoral Research Spotlight
-- `/about` — Academic Biography, Competencies & Languages
-- `/education` — Complete Academic Timeline, HEC Equivalence & Transcripts
-- `/experience` — University, Seminary, College & School Appointments
-- `/research` — Ph.D. Dissertation (*Mustadrak Hakim ki Rawayaat Seerat*) & Theses
-- `/credentials` — Filtered Credentials Gallery with Lightbox Preview
-- `/contact` — Direct Academic Inquiry Form & Printable Profile Summary
+- **Framework:** Next.js, React, TypeScript
+- **Styling:** Tailwind CSS
 
-## Local Development
+## Features
+
+- Biography and academic background pages
+- Education and research presentation
+- Clean, responsive layout for academic visitors
+
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Production Build
+Open http://localhost:3000 in your browser.
 
-```bash
-npm run build
-npm run start
-```
+
+## Author
+
+**Abu Bakar Siddique** — Full Stack Developer (Freelance) and IT & System Administrator at Jamia Sher-e-Rabbani, Mananwala, Pakistan.
+
+- GitHub: [@abubakar0320](https://github.com/abubakar0320)
+- LinkedIn: [linkedin.com/in/abubakar0320](https://www.linkedin.com/in/abubakar0320)
+- Portfolio: [iamabubakar.site](https://iamabubakar.site/)
